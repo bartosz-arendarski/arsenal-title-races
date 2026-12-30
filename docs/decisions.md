@@ -28,3 +28,11 @@ What was decided, why, and what was turned down. Newest at the bottom.
 - **Why:** one shared game isn't a title challenge. The rule only affects 2020-21, when Arsenal shared first place after one game.
 - **Turned down:** counting joint first, which would add a 2020-21 row with one game.
 - **Watch out:** `position = 1` in the model includes joint leaders.
+
+## 5. Exactly level clubs share a position in the league table too
+
+- **Decision:** `fct_league_table` also uses `rank()`.
+- **Why:** no season has an exact tie today, but one could appear as the current season is updated. Both tables should follow the same rule.
+- **Turned down:** leaving `row_number()` until a tie appears. The positions could then change between builds without any test failing.
+- **Check:** because the real data has no tie, a unit test uses three made-up clubs, two of them level. It failed on the old logic and passes now.
+- **Limit:** any further tie-breakers in the league's own rules are not modelled.

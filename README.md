@@ -45,7 +45,7 @@ JSON files -> stg_matches -> int_team_matches -> fct_league_table
 
 `fct_title_race` lines clubs up by games played, not by date. On a given date one club may have played more games than another, which can make a lead look bigger than it is. The cost is that "after game 31" can fall on different dates for different clubs, so this is not the table as published on any one day.
 
-Clubs level on points, goal difference and goals scored share a position.
+In both tables, clubs level on points, goal difference and goals scored share a position.
 
 ## Problems in the source data
 
@@ -54,7 +54,9 @@ Clubs level on points, goal difference and goals scored share a position.
 - **56 spellings for 42 clubs.** A seed maps them, and a test fails if a new spelling appears.
 - **Points deductions.** Everton and Nottingham Forest lost points in 2023-24. Results alone give the wrong table, so a seed holds the deductions. They count in `fct_league_table` but not in `fct_title_race`, because the seed has no dates for them.
 
-One test compares Arsenal's calculated position and points with the official table for fifteen seasons. Another checks that each club's running total in `fct_title_race` ends on the points it won in `fct_league_table`. A third fails if exactly level clubs are given different positions.
+One test compares Arsenal's calculated position and points with the official table for fifteen seasons. Another checks that each club's running total in `fct_title_race` ends on the points it won in `fct_league_table`. Two more fail if exactly level clubs are given different positions, one for each table.
+
+The reasons behind the main choices, and the alternatives turned down, are in [docs/decisions.md](docs/decisions.md).
 
 ## Run it
 
