@@ -84,7 +84,20 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Points ahead of second place, or behind first, after each game'"
+                  "Value": "'Points ahead of second place, or behind first, after each game: 2022-23 and 2025-26'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Line chart of the selected club points gap after each of 38 games, with one line for 2022-23 and one for 2025-26.'"
                 }
               }
             }
