@@ -11,6 +11,8 @@ What was decided, why, and what was turned down. Newest at the bottom.
 
 ## 2. Leave points deductions out of the title race
 
+**Replaced by decision 12.**
+
 - **Decision:** deductions count in `fct_league_table` but not in `fct_title_race`.
 - **Why:** the seed has no dates for them, so there is no known game to apply them to.
 - **Turned down:** applying them from the first or last game. Either would be a guess, and would show positions that never existed.
@@ -58,6 +60,8 @@ What was decided, why, and what was turned down. Newest at the bottom.
 
 ## 9. Leave merging to the owner
 
+**Replaced by decision 13.**
+
 - **Decision:** changes are proposed in pull requests and not merged automatically.
 - **Why:** `main` is the public version of the project. An open pull request doesn't stop the next item, because work can be stacked on it.
 - **Turned down:** merging as soon as CI passes. It is faster, but no person would have seen the change first.
@@ -76,3 +80,18 @@ What was decided, why, and what was turned down. Newest at the bottom.
 - **Decision:** the refresh now comes after dating the points deductions.
 - **Why:** the source file was identical to ours on 30 December 2026, so a refresh would change nothing yet.
 - **Turned down:** switching to another source for newer results. Two sources would need their club names and formats kept in step.
+
+## 12. Apply each points decision from its date
+
+- **Decision:** the seed has one row per decision, with its date and the Premier League's statement. `fct_title_race` counts it from the club's first game on or after that date.
+- **Why:** the league's statements say each sanction took effect immediately, so the date is known and no guess is needed. The table then shows what clubs knew at the time.
+- **Turned down:** applying the final total from the first game. It would hide that Everton lost 10 points, got 4 back and then lost 2 more.
+- **Effect:** only Everton and Nottingham Forest have different points, from game 13 and game 30 of 2023-24. Final tables, Arsenal's rows and the top of the table are unchanged.
+- **Side effect:** a club can now have several rows in the seed, so `fct_league_table` adds them up before joining. Without that, Everton appeared three times and four tests failed.
+- **Check:** a unit test covers the timing. It failed when decisions were made to count one game late.
+
+## 13. Merge once CI passes
+
+- **Decision:** pull requests written under the rules in `CLAUDE.md` are merged when their CI build passes.
+- **Why:** the owner chose this so work can continue without waiting for them.
+- **Turned down:** leaving each merge to the owner, as in decision 9.

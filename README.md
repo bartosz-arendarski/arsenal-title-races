@@ -54,9 +54,9 @@ In both tables, clubs level on points, goal difference and goals scored share a 
 - **Two score formats.** Some seasons write a score as an object, others as a bare list. A unit test covers both.
 - **Missing half-time scores.** 413 matches have none, and every one of them ended 0-0. Half-time must then have been 0-0 too, so the model fills it in.
 - **56 spellings for 42 clubs.** A seed maps them, and a test fails if a new spelling appears.
-- **Points deductions.** Everton and Nottingham Forest lost points in 2023-24. Results alone give the wrong table, so a seed holds the deductions. They count in `fct_league_table` but not in `fct_title_race`, because the seed has no dates for them.
+- **Points deductions.** Everton and Nottingham Forest lost points in 2023-24. Results alone give the wrong table, so a seed holds each decision with its date and a link to the Premier League's statement. In `fct_title_race` a decision counts from the club's first game on or after that date: Everton lost 10 points, got 4 back on appeal, then lost 2 more.
 
-One test compares Arsenal's calculated position and points with the official table for fifteen seasons. Another checks that each club's running total in `fct_title_race` ends on the points it won in `fct_league_table`. Two more fail if exactly level clubs are given different positions, one for each table. The points deductions are checked against the final totals of both clubs.
+One test compares Arsenal's calculated position and points with the official table for fifteen seasons. Another checks that each club's running total in `fct_title_race` ends on its points in `fct_league_table`. Two more fail if exactly level clubs are given different positions, one for each table. The points deductions are checked against the final totals of both clubs, and a unit test checks that they start at the right game.
 
 The reasons behind the main choices, and the alternatives turned down, are in [docs/decisions.md](docs/decisions.md).
 
