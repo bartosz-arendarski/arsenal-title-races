@@ -13,6 +13,24 @@ with numbered as (
 
 ),
 
+-- A decision counts from the first game played on or after its date.
+dated_adjustments as (
+
+    select
+        numbered.season,
+        numbered.team,
+        numbered.game_number,
+        sum(adjustments.points_adjustment) as points_adjustment
+    from numbered
+    inner join {{ ref('points_adjustments') }} as adjustments
+        on
+            numbered.season = adjustments.season
+            and numbered.team = adjustments.team
+            and numbered.match_date >= adjustments.decision_date
+    group by numbered.season, numbered.team, numbered.game_number
+
+),
+
 running as (
 
     select
@@ -28,6 +46,25 @@ running as (
 
 ),
 
+adjusted as (
+
+    select
+        running.season,
+        running.team,
+        running.game_number,
+        running.match_date,
+        running.points + coalesce(dated_adjustments.points_adjustment, 0) as points,
+        running.goal_difference,
+        running.goals_for
+    from running
+    left join dated_adjustments
+        on
+            running.season = dated_adjustments.season
+            and running.team = dated_adjustments.team
+            and running.game_number = dated_adjustments.game_number
+
+),
+
 ranked as (
 
     select
@@ -38,7 +75,7 @@ ranked as (
         nth_value(points, 2) over (
             same_stage rows between unbounded preceding and unbounded following
         ) as second_points
-    from running
+    from adjusted
     window same_stage as (
         partition by season, game_number order by points desc, goal_difference desc, goals_for desc
     )

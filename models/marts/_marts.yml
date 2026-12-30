@@ -6,7 +6,7 @@ models:
       - name: team_season_id
         data_tests: [unique, not_null]
       - name: points_adjustment
-        description: Points deducted by the league, from the points_adjustments seed.
+        description: Points deducted by the league, net of any given back on appeal. The sum of the club's rows in the points_adjustments seed.
       - name: points_dropped_from_ht_lead
         description: Points lost in matches the club was winning at half-time (2 for a draw, 3 for a defeat).
       - name: points_behind_leader
@@ -15,7 +15,7 @@ models:
   - name: fct_title_race
     description: >
       One row per club, season and game played: the table if every club had played the same number of games.
-      Points deductions are left out, because the seed has no date for them.
+      Points deductions count from the club's first game on or after the decision.
     columns:
       - name: team_game_id
         data_tests: [unique, not_null]
@@ -45,3 +45,28 @@ unit_tests:
         - {team: A, position: 1}
         - {team: B, position: 1}
         - {team: C, position: 3}
+
+  - name: deductions_count_from_the_decision_date
+    description: A loses 10 points on the day of game 2 and gets 4 back between games 2 and 3. B has no decisions.
+    model: fct_title_race
+    given:
+      - input: ref('int_team_matches')
+        rows:
+          - {match_id: m1, season: 2023-24, team: A, match_date: 2023-11-01, points: 3, goals_for: 1, goals_against: 0}
+          - {match_id: m2, season: 2023-24, team: A, match_date: 2023-11-08, points: 3, goals_for: 1, goals_against: 0}
+          - {match_id: m3, season: 2023-24, team: A, match_date: 2023-11-15, points: 3, goals_for: 1, goals_against: 0}
+          - {match_id: m1, season: 2023-24, team: B, match_date: 2023-11-01, points: 0, goals_for: 0, goals_against: 1}
+          - {match_id: m2, season: 2023-24, team: B, match_date: 2023-11-08, points: 0, goals_for: 0, goals_against: 1}
+          - {match_id: m3, season: 2023-24, team: B, match_date: 2023-11-15, points: 0, goals_for: 0, goals_against: 1}
+      - input: ref('points_adjustments')
+        rows:
+          - {season: 2023-24, team: A, decision_date: 2023-11-08, points_adjustment: -10}
+          - {season: 2023-24, team: A, decision_date: 2023-11-12, points_adjustment: 4}
+    expect:
+      rows:
+        - {team: A, game_number: 1, points: 3, position: 1, points_gap: 3}
+        - {team: A, game_number: 2, points: -4, position: 2, points_gap: -4}
+        - {team: A, game_number: 3, points: 3, position: 1, points_gap: 3}
+        - {team: B, game_number: 1, points: 0, position: 2, points_gap: -3}
+        - {team: B, game_number: 2, points: 0, position: 1, points_gap: 4}
+        - {team: B, game_number: 3, points: 0, position: 2, points_gap: -3}

@@ -1,3 +1,5 @@
-season,team,points_adjustment
-2023-24,Everton,-8
-2023-24,Nottingham Forest,-4
+season,team,decision_date,points_adjustment,source_url
+2023-24,Everton,2023-11-17,-10,https://www.premierleague.com/en/news/3788486
+2023-24,Everton,2024-02-26,4,https://www.premierleague.com/en/news/3912574
+2023-24,Nottingham Forest,2024-03-18,-4,https://www.premierleague.com/en/news/3936397
+2023-24,Everton,2024-04-08,-2,https://www.premierleague.com/en/news/3960088

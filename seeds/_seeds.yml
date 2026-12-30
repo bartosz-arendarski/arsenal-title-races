@@ -6,6 +6,17 @@ seeds:
       - name: source_name
         data_tests: [unique, not_null]
   - name: points_adjustments
-    description: Points deducted by the Premier League. The match results alone give the wrong table without them.
+    description: >
+      One row per decision that changed a club's points, with the date it took effect and the Premier League's statement.
+      The match results alone give the wrong table without them.
+    config:
+      column_types:
+        decision_date: date
+    columns:
+      - name: decision_date
+        data_tests: [not_null]
+      - name: points_adjustment
+        description: Negative when points are deducted, positive when an appeal gives some back.
+        data_tests: [not_null]
   - name: known_arsenal_finishes
     description: Arsenal's official finishes, typed in by hand as an independent check on the models.
