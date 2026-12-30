@@ -2,8 +2,8 @@
 
 Open items, in order. Each has a clear finish line.
 
-1. **Date the points deductions.** Find the official date of each 2023-24 deduction, with a source link for each, and add it to the seed. Done when `fct_title_race` can apply them from the right game, and decision 2 is updated. Blocked if no reliable source gives the dates.
-2. **Refresh the current season.** Run `scripts/refresh_data.sh 2026-27`. Done when the build passes, any new club spelling is in the `team_names` seed, and the README still holds. Waiting on the source: on 30 December 2026 its file was identical to ours, with five games per club.
+1. **Refresh the current season.** Run `scripts/refresh_data.sh 2026-27`. Done when the build passes, any new club spelling is in the `team_names` seed, and the README still holds. Waiting on the source: on 30 December 2026 its file was identical to ours, with five games per club.
+2. **Compare the five late runs.** For each season in the README's title race table, count the points Arsenal took from the last ten games against those of the eventual champions, or of the runners-up when Arsenal won. Done when a tested model holds the numbers and the README states what they show.
 
 ## Done
 
@@ -12,3 +12,4 @@ Open items, in order. Each has a clear finish line.
 - Test for the 2023-24 points deductions.
 - Chart of the points gap, 2022-23 against 2025-26.
 - SQL style checked in CI.
+- Points deductions dated and applied from the right game.

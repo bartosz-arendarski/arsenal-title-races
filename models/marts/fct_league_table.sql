@@ -18,6 +18,18 @@ with totals as (
 
 ),
 
+-- One club can have several decisions in a season, so add them up before joining.
+adjustments as (
+
+    select
+        season,
+        team,
+        sum(points_adjustment) as points_adjustment
+    from {{ ref('points_adjustments') }}
+    group by season, team
+
+),
+
 adjusted as (
 
     select
@@ -25,7 +37,7 @@ adjusted as (
         coalesce(adjustments.points_adjustment, 0) as points_adjustment,
         totals.points_won + coalesce(adjustments.points_adjustment, 0) as points
     from totals
-    left join {{ ref('points_adjustments') }} as adjustments
+    left join adjustments
         on totals.season = adjustments.season and totals.team = adjustments.team
 
 )
