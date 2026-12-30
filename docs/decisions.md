@@ -95,3 +95,11 @@ What was decided, why, and what was turned down. Newest at the bottom.
 - **Decision:** pull requests written under the rules in `CLAUDE.md` are merged when their CI build passes.
 - **Why:** the owner chose this so work can continue without waiting for them.
 - **Turned down:** leaving each merge to the owner, as in decision 9.
+
+## 14. Compare the last ten games with the title rival
+
+- **Decision:** `fct_late_runs` counts each club's points from its last ten games, next to the champion's, or the runner-up's when the club won the title.
+- **Why:** the README's claim about late form needed the rival's points too. Over the last five games of 2022-23 Arsenal took 9 points and Manchester City 10, so five games didn't show where the title was lost. Over ten, it was 15 against 25.
+- **Turned down:** a five-game window, for that reason. Fifteen games is close to half a season, so it isn't really a late run. Comparing with the average club was also turned down, because a title is lost to one rival.
+- **Limit:** the window changes the numbers, and the README says so. Points deductions are not included, because this measures results.
+- **Check:** the totals match `fct_title_race` for every club without a deduction. The tests failed with a nine-game window and with the wrong rival.
