@@ -23,6 +23,7 @@ python scripts/export_for_power_bi.py
 
 - If a seed's columns change, run `dbt build --full-refresh --profiles-dir .` once on an existing database.
 - Every new test must be seen to fail on wrong data or old logic before it counts.
+- After changing a model, run `python scripts/check_tests_catch_mistakes.py`. When you add logic to a model, add a mistake for it there.
 - Check each number in the README against the built tables before changing or keeping it.
 - `sqlfluff fix models tests` repairs most style problems. Rebuild and check that the tables are unchanged afterwards.
 - CI runs all four commands and also fails if `docs/title_race.svg` no longer matches the data.
