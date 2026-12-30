@@ -22,3 +22,4 @@ Open items, in order. Each has a clear finish line.
 - Tests checked with 21 deliberate mistakes in the models.
 - Champions compared with runners-up on half-time leads.
 - Power BI project as text, checked with Microsoft's library.
+- Record of leaders after 28 games.
