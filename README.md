@@ -1,8 +1,10 @@
 # Where Arsenal's title challenges leaked points
 
-A small dbt + DuckDB project that rebuilds sixteen Premier League seasons (2010-11 to 2025-26, plus the current one) from raw match results, and asks how often Arsenal let a half-time lead slip.
+A small dbt + DuckDB project that rebuilds sixteen Premier League seasons (2010-11 to 2025-26, plus the current one) from raw match results, and asks two questions: how often did Arsenal let a half-time lead slip, and when did each title race turn?
 
 ## What it shows
+
+### Points dropped from half-time leads
 
 | Season | Arsenal finished | Points behind the champions | Points dropped from half-time leads |
 |---|---|---|---|
@@ -13,24 +15,46 @@ A small dbt + DuckDB project that rebuilds sixteen Premier League seasons (2010-
 
 In 2024-25 Arsenal dropped more points from winning positions at half-time than the ten that separated them from Liverpool. In 2023-24 they dropped none and still finished second, so holding leads isn't the whole story. This shows what happened, not why: injuries, red cards and opponents are not in the data.
 
+### The title race, game by game
+
+Here every club is compared after the same number of games. "Top" means alone in first place, even if only on goal difference or goals scored. Sharing first place doesn't count.
+
+| Season | Games Arsenal were top (of 38) | Biggest lead | Last game on top | Finished |
+|---|---|---|---|---|
+| 2013-14 | 18 | 5 points | 24 | 4th |
+| 2015-16 | 4 | 2 points | 22 | 2nd |
+| 2022-23 | **29** | 8 points | 31 | 2nd |
+| 2023-24 | 7 | 2 points | 31 | 2nd |
+| 2025-26 | 32 | 7 points | 38 | **1st** |
+
+In the other completed seasons Arsenal were never top. The closest was 2020-21, when they shared first place with Leicester City after one game.
+
+**Arsenal lost top spot to Manchester City late in both 2022-23 and 2025-26. The difference was how they finished.** In 2022-23 they were top for 29 of the 38 games, more than any other club here that didn't win the title. A five-point lead after game 29 was gone by game 32, and they took 9 points from the last five games. In 2025-26 City went top after game 33, level on points and goal difference but with more goals scored. Arsenal then won all five remaining games, while City took 8 points.
+
 ## How it works
 
 ```
 JSON files -> stg_matches -> int_team_matches -> fct_league_table
+                                              -> fct_title_race
 ```
 
 - **`stg_matches`**: one row per fixture, with one spelling per club and one score format.
 - **`int_team_matches`**: two rows per match, one from each club's side.
 - **`fct_league_table`**: one row per club per season.
+- **`fct_title_race`**: one row per club, season and game played, with running points, position and the gap to first place (or to second, for the leader).
+
+`fct_title_race` lines clubs up by games played, not by date. On a given date one club may have played more games than another, which can make a lead look bigger than it is. The cost is that "after game 31" can fall on different dates for different clubs, so this is not the table as published on any one day.
+
+Clubs level on points, goal difference and goals scored share a position.
 
 ## Problems in the source data
 
 - **Two score formats.** Some seasons write a score as an object, others as a bare list. A unit test covers both.
 - **Missing half-time scores.** 413 matches have none, and every one of them ended 0-0. Half-time must then have been 0-0 too, so the model fills it in.
 - **56 spellings for 42 clubs.** A seed maps them, and a test fails if a new spelling appears.
-- **Points deductions.** Everton and Nottingham Forest lost points in 2023-24. Results alone give the wrong table, so a seed holds the deductions.
+- **Points deductions.** Everton and Nottingham Forest lost points in 2023-24. Results alone give the wrong table, so a seed holds the deductions. They count in `fct_league_table` but not in `fct_title_race`, because the seed has no dates for them.
 
-One test compares Arsenal's calculated position and points with the official table for fifteen seasons.
+One test compares Arsenal's calculated position and points with the official table for fifteen seasons. Another checks that each club's running total in `fct_title_race` ends on the points it won in `fct_league_table`. A third fails if exactly level clubs are given different positions.
 
 ## Run it
 

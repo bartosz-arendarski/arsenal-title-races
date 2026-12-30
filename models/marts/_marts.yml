@@ -11,3 +11,19 @@ models:
         description: Points lost in matches the club was winning at half-time (2 for a draw, 3 for a defeat).
       - name: points_behind_leader
         description: Gap to first place. Zero for the champions.
+
+  - name: fct_title_race
+    description: >
+      One row per club, season and game played: the table if every club had played the same number of games.
+      Points deductions are left out, because the seed has no date for them.
+    columns:
+      - name: team_game_id
+        data_tests: [unique, not_null]
+      - name: match_date
+        data_tests: [not_null]
+      - name: position
+        description: Rank by points, then goal difference, then goals scored. Clubs level on all three share a position, so a season and game can have joint leaders.
+      - name: points_gap
+        description: >
+          For the leader, points ahead of the next club. For everyone else, points behind first place as a negative number.
+          Zero means level on points with the club it is compared to. Use position to see who is ahead.
