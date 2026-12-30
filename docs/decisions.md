@@ -36,3 +36,28 @@ What was decided, why, and what was turned down. Newest at the bottom.
 - **Turned down:** leaving `row_number()` until a tie appears. The positions could then change between builds without any test failing.
 - **Check:** because the real data has no tie, a unit test uses three made-up clubs, two of them level. It failed on the old logic and passes now.
 - **Limit:** any further tie-breakers in the league's own rules are not modelled.
+
+## 6. Test the deductions with hand-typed totals
+
+- **Decision:** `points_deductions_applied` expects Everton on 40 points and Nottingham Forest on 32 in 2023-24.
+- **Why:** the expected values don't come from the seed, so the test catches a wrong or missing deduction. It failed in both cases when tried.
+- **Turned down:** checking that `points` equals `points_won` plus the seed value. That repeats the model's own sum, so a wrong seed would still pass.
+
+## 7. Draw the chart as an SVG with a small script
+
+- **Decision:** `scripts/draw_title_race_chart.py` writes the SVG using only Python and DuckDB.
+- **Why:** it adds no dependency, stays sharp at any size on GitHub, and gives the same file every time, so CI can check that it matches the data.
+- **Turned down:** a plotting library, which is a large dependency for one chart. An interactive page was also turned down, because a README can't show one.
+- **Scope:** two seasons only, because they are the ones the main finding compares.
+
+## 8. Keep the working rules and roadmap in the repo
+
+- **Decision:** `CLAUDE.md` holds the working rules and `docs/roadmap.md` the next steps.
+- **Why:** work can continue from any computer or session without earlier conversations.
+- **Turned down:** notes kept outside the repo, which can be lost or go out of date.
+
+## 9. Leave merging to the owner
+
+- **Decision:** changes are proposed in pull requests and not merged automatically.
+- **Why:** `main` is the public version of the project. An open pull request doesn't stop the next item, because work can be stacked on it.
+- **Turned down:** merging as soon as CI passes. It is faster, but no person would have seen the change first.
