@@ -20,3 +20,8 @@ seeds:
         data_tests: [not_null]
   - name: known_arsenal_finishes
     description: Arsenal's official finishes, typed in by hand as an independent check on the models.
+  - name: known_top_two
+    description: Champions and runners-up with their points, copied from the final table on each season's Wikipedia page as an outside check.
+    columns:
+      - name: season
+        data_tests: [unique, not_null]
