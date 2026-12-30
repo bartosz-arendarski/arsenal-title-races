@@ -7,6 +7,7 @@ Read `docs/decisions.md` for past choices and `docs/roadmap.md` for what comes n
 - Work independently. When one option is clearly better, take it and carry on instead of asking.
 - Add each decision to `docs/decisions.md`: what was decided, why, and what was turned down.
 - Take the first open item in `docs/roadmap.md`. Update the file in the same pull request.
+- When the roadmap has nothing left to do, work out what would make the project stronger, add it with a clear finish line, and carry on.
 - If an item is blocked, write down why in the roadmap and move to the next one.
 - Work on a branch and open a pull request. Merge your own pull request with a merge commit once its CI build passes. Leave it open if CI fails and you can't fix it, or if someone has asked for changes.
 - Everything here is public. Keep personal details out of files, commits and pull requests.

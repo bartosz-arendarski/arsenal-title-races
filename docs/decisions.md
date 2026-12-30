@@ -103,3 +103,10 @@ What was decided, why, and what was turned down. Newest at the bottom.
 - **Turned down:** a five-game window, for that reason. Fifteen games is close to half a season, so it isn't really a late run. Comparing with the average club was also turned down, because a title is lost to one rival.
 - **Limit:** the window changes the numbers, and the README says so. Points deductions are not included, because this measures results.
 - **Check:** the totals match `fct_title_race` for every club without a deduction. The tests failed with a nine-game window and with the wrong rival.
+
+## 15. Check the top two against published tables
+
+- **Decision:** the `known_top_two` seed holds each finished season's champion, runner-up and points, copied from Wikipedia's final tables. A test compares them with `fct_league_table`.
+- **Why:** until now only Arsenal's rows were checked against anything outside the project. The title race depends just as much on the club Arsenal were chasing.
+- **Turned down:** copying all 20 clubs for every season. The top two are what the analysis uses, and 320 hand-copied rows would bring their own mistakes. Loading a second match results source was also turned down for now, because it needs its own club name mapping.
+- **Check:** it failed with one point changed and with a season removed. It also fails when a newly finished season has not been added.
