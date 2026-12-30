@@ -28,6 +28,18 @@ models:
           For the leader, points ahead of the next club. For everyone else, points behind first place as a negative number.
           Zero means level on points with the club it is compared to. Use position to see who is ahead.
 
+  - name: fct_late_runs
+    description: >
+      One row per club and finished season: points won in the last ten games, next to the title rival's.
+      The rival is the champion, or the runner-up when the club won the title. Points deductions are not included.
+    columns:
+      - name: team_season_id
+        data_tests: [unique, not_null]
+      - name: rival
+        data_tests: [not_null]
+      - name: points_swing
+        description: Points won in the last ten games minus the rival's. Negative means the rival gained on the club.
+
 unit_tests:
   - name: level_clubs_share_a_league_position
     description: A and B are level on points, goal difference and goals scored, so both are 1st and C is 3rd.
