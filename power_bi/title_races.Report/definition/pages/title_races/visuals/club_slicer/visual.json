@@ -35,6 +35,19 @@
       }
     },
     "objects": {
+      "header": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Club'"
+                }
+              }
+            }
+          }
+        }
+      ],
       "data": [
         {
           "properties": {
@@ -110,20 +123,13 @@
       ]
     },
     "visualContainerObjects": {
-      "title": [
+      "general": [
         {
           "properties": {
-            "show": {
+            "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Club'"
+                  "Value": "'List of clubs. One club is always selected, and Arsenal is selected first.'"
                 }
               }
             }
