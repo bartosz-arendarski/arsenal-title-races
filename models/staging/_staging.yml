@@ -15,6 +15,11 @@ models:
           - not_null:
               config:
                 where: is_played
+      - name: away_goals_ht
+        data_tests:
+          - not_null:
+              config:
+                where: is_played
 
 unit_tests:
   - name: score_formats_are_normalised

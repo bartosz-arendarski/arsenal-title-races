@@ -1,25 +1,40 @@
 # Where Arsenal's title challenges leaked points
 
-A small dbt + DuckDB project that rebuilds sixteen Premier League seasons (2010-11 to 2025-26, plus the current one) from raw match results, and asks three questions: how often did Arsenal let a half-time lead slip, when did each title race turn, and who finished stronger?
+Where were Arsenal's Premier League title races won and lost? This dbt and DuckDB project rebuilds sixteen seasons (2010-11 to 2025-26, plus the current one) from raw match results to find out.
 
-## What it shows
+![Line chart of Arsenal's points gap after each game. In 2022-23 the lead peaks at 8 points and ends 5 behind. In 2025-26 it falls to 0 after game 33 and ends 7 ahead.](docs/title_race.svg)
+
+**What it found**
+
+- **2022-23 was lost in the last ten games.** Arsenal led by five points after 28 games. Manchester City then took 25 points to Arsenal's 15.
+- **2024-25 leaked away after half-time.** Arsenal dropped 17 points from half-time leads, the most of any club that season, and finished 10 behind Liverpool.
+- **2025-26 was the mirror image.** Arsenal dropped only 2 and won the title. City dropped 18 and finished 7 behind.
+
+**How it's built**
+
+- Seven tested tables with fixed column names and types, in a star schema that exports to [Power BI](docs/power_bi.md).
+- Checked against published final tables, and against simulated faults in the source data.
+- Every pull request is built and tested in GitHub Actions. [Each main choice is explained](docs/decisions.md), with what was turned down.
+
+## The findings in detail
 
 ### Points dropped from half-time leads
 
-| Season | Arsenal finished | Points behind the champions | Points dropped from half-time leads |
-|---|---|---|---|
-| 2022-23 | 2nd | 5 | 6 |
-| 2023-24 | 2nd | 2 | 0 |
-| 2024-25 | 2nd | 10 | **17**, the most of any club |
-| 2025-26 | **1st** | 0 | 2, joint fewest of any club |
+| Season | Club | Finished | Points behind the champions | Points dropped from half-time leads |
+|---|---|---|---|---|
+| 2022-23 | Arsenal | 2nd | 5 | 6 |
+| 2023-24 | Arsenal | 2nd | 2 | 0 |
+| 2024-25 | Arsenal | 2nd | 10 | **17** |
+| 2025-26 | Arsenal | **1st** | 0 | 2 |
+| 2025-26 | Manchester City | 2nd | 7 | **18** |
 
-In 2024-25 Arsenal dropped more points from winning positions at half-time than the ten that separated them from Liverpool. In 2023-24 they dropped none and still finished second, so holding leads isn't the whole story. This shows what happened, not why: injuries, red cards and opponents are not in the data.
+Of the 320 club seasons finished so far, only Aston Villa's 2012-13 had more dropped points than City's 18. No champion has dropped more than 9.
+
+Holding leads isn't the whole story: in 2023-24 Arsenal dropped none and still finished second. These numbers show what happened, not why. Injuries, red cards and opponents are not in the data. They also don't prove that a club would have won the title by holding on, because later matches could have gone differently.
 
 ### The title race, game by game
 
 Here every club is compared after the same number of games. "Top" means alone in first place, even if only on goal difference or goals scored. Sharing first place doesn't count.
-
-![Line chart of Arsenal's points gap after each game. In 2022-23 the lead peaks at 8 points and ends 5 behind. In 2025-26 it falls to 0 after game 33 and ends 7 ahead.](docs/title_race.svg)
 
 | Season | Games Arsenal were top (of 38) | Biggest lead | Last game on top | Finished |
 |---|---|---|---|---|
@@ -79,11 +94,9 @@ In `fct_league_table` and `fct_title_race`, clubs level on points, goal differen
 - **56 spellings for 42 clubs.** A seed maps them, and a test fails if a new spelling appears.
 - **Points deductions.** Everton and Nottingham Forest lost points in 2023-24. Results alone give the wrong table, so a seed holds each decision with its date and a link to the Premier League's statement. In `fct_title_race` a decision counts from the club's first game on or after that date: Everton lost 10 points, got 4 back on appeal, then lost 2 more.
 
-One test compares Arsenal's calculated position and points with the official table for fifteen seasons. A second compares the champions and runners-up of all sixteen finished seasons, with their points, with published tables. Another checks that each club's running total in `fct_title_race` ends on its points in `fct_league_table`. Two more fail if exactly level clubs are given different positions, one for each table. The points deductions are checked against the final totals of both clubs, and a unit test checks that they start at the right game. The last ten games are checked against `fct_title_race`, and the title race table above is checked against the data.
+One test compares Arsenal's calculated position and points with the official table for fifteen seasons. A second compares the champions and runners-up of all sixteen finished seasons, with their points, with published tables. Another checks that each club's running total in `fct_title_race` ends on its points in `fct_league_table`. Two more fail if exactly level clubs are given different positions, one for each table. The points deductions are checked against the final totals of both clubs, and a unit test checks that they start at the right game. The last ten games are checked against `fct_title_race`, and the half-time and title race tables above are checked against the data.
 
-Two tests guard against changes in the source: every score in the files must be read, and every season must have all 380 fixtures. Each Monday, GitHub Actions also builds the project against the newest source file, without changing the repo.
-
-The reasons behind the main choices, and the alternatives turned down, are in [docs/decisions.md](docs/decisions.md).
+More tests guard against changes in the source: every score in the files must be read and possible, and every season must have all 380 fixtures. Each Monday, GitHub Actions also builds the project against the newest source file, without changing the repo.
 
 ## Run it
 

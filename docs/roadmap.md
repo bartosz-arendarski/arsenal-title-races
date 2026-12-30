@@ -16,3 +16,4 @@ Open items, in order. Each has a clear finish line.
 - Champions and runners-up checked against published tables.
 - Star schema and Parquet export for Power BI.
 - Source faults caught by tests, and a weekly check of the newest source file.
+- Half-time leads compared across clubs, and the README opened with the findings.

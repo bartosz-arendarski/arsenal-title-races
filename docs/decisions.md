@@ -148,3 +148,18 @@ What was decided, why, and what was turned down. Newest at the bottom.
 - **Why:** a change at the source is found within a week, not in the middle of a refresh.
 - **Turned down:** committing new data automatically. The README's text would not follow the numbers, and new results should be read before they are published. A daily run was also turned down, because the source changes much less often.
 - **Limit:** it checks the newest season already in `data/raw`, so a new season's file must be added by hand once. GitHub also turns off scheduled jobs in a repo with no activity for 60 days.
+
+## 22. Act on an outside review
+
+- **Decision:** Codex, a second AI tool, reviewed the project without seeing the reasoning behind it. Both of its findings were real and are fixed.
+- **Finding 1:** the `Final Points` measure added points from the filtered dates to a whole season's deduction. It now reads final points from the league table.
+- **Finding 2:** only the home side's half-time score was checked for gaps. A half-time score with one side missing passed every test. Both sides are now checked.
+- **Added:** a test for scores that can't happen, such as more goals at half-time than at full time.
+- **Turned down:** relying on the project's own tests alone. They only cover mistakes someone thought of.
+
+## 23. Open the README with the findings
+
+- **Decision:** the README starts with the chart, three findings and how the project is built. Details follow.
+- **Why:** most readers decide quickly whether to go on, and the answers used to come after the method.
+- **Added:** Manchester City's 2025-26 season, because it is the clearest contrast with Arsenal's 2024-25. A test checks the typed half-time table.
+- **Turned down:** claiming that dropped points cost a club the title. The project can count them, but can't know how later matches would have gone.
