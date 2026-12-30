@@ -1,0 +1,43 @@
+version: 2
+models:
+  - name: stg_matches
+    description: One row per Premier League fixture, with one spelling per club and one score format.
+    columns:
+      - name: match_id
+        data_tests: [unique, not_null]
+      - name: home_team
+        description: Null here means a club spelling is missing from the team_names seed.
+        data_tests: [not_null]
+      - name: away_team
+        data_tests: [not_null]
+      - name: home_goals_ht
+        data_tests:
+          - not_null:
+              config:
+                where: is_played
+
+unit_tests:
+  - name: score_formats_are_normalised
+    description: Covers the usual score, the bare list, a missing half-time and an unplayed fixture.
+    model: stg_matches
+    given:
+      - input: source('openfootball', 'season_files')
+        format: sql
+        rows: |
+          select 'data/raw/2025-26.json' as filename, [
+            {'round': 'Matchday 1', 'date': date '2025-08-15', 'team1': 'A FC', 'team2': 'B FC', 'score': '{"ft":[2,1],"ht":[1,0]}'::json},
+            {'round': 'Matchday 2', 'date': date '2025-08-22', 'team1': 'B FC', 'team2': 'A FC', 'score': '[0,0]'::json},
+            {'round': 'Matchday 3', 'date': date '2025-08-29', 'team1': 'A FC', 'team2': 'C FC', 'score': '{"ft":[0,0]}'::json},
+            {'round': 'Matchday 4', 'date': date '2025-09-05', 'team1': 'C FC', 'team2': 'A FC', 'score': null::json}
+          ] as matches
+      - input: ref('team_names')
+        rows:
+          - {source_name: A FC, team: A}
+          - {source_name: B FC, team: B}
+          - {source_name: C FC, team: C}
+    expect:
+      rows:
+        - {match_id: 2025-26|A|B, matchday: 1, home_goals: 2, away_goals: 1, home_goals_ht: 1, away_goals_ht: 0, is_played: true}
+        - {match_id: 2025-26|B|A, matchday: 2, home_goals: 0, away_goals: 0, home_goals_ht: 0, away_goals_ht: 0, is_played: true}
+        - {match_id: 2025-26|A|C, matchday: 3, home_goals: 0, away_goals: 0, home_goals_ht: 0, away_goals_ht: 0, is_played: true}
+        - {match_id: 2025-26|C|A, matchday: 4, home_goals: null, away_goals: null, home_goals_ht: null, away_goals_ht: null, is_played: false}

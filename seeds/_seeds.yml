@@ -1,0 +1,11 @@
+version: 2
+seeds:
+  - name: team_names
+    description: Maps each spelling in the source to one club name.
+    columns:
+      - name: source_name
+        data_tests: [unique, not_null]
+  - name: points_adjustments
+    description: Points deducted by the Premier League. The match results alone give the wrong table without them.
+  - name: known_arsenal_finishes
+    description: Arsenal's official finishes, typed in by hand as an independent check on the models.

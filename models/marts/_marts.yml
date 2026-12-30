@@ -1,0 +1,13 @@
+version: 2
+models:
+  - name: fct_league_table
+    description: One row per club per season. An unfinished season shows the table so far.
+    columns:
+      - name: team_season_id
+        data_tests: [unique, not_null]
+      - name: points_adjustment
+        description: Points deducted by the league, from the points_adjustments seed.
+      - name: points_dropped_from_ht_lead
+        description: Points lost in matches the club was winning at half-time (2 for a draw, 3 for a defeat).
+      - name: points_behind_leader
+        description: Gap to first place. Zero for the champions.

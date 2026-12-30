@@ -1,0 +1,7 @@
+arsenal_title_races:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: arsenal.duckdb
+      threads: 4

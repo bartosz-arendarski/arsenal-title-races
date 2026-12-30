@@ -1,0 +1,11 @@
+version: 2
+sources:
+  - name: openfootball
+    description: Premier League results from openfootball/football.json (public domain, CC0). One JSON file per season.
+    tables:
+      - name: season_files
+        config:
+          formatter: template  # the braces below are DuckDB syntax, not placeholders
+          external_location: >-
+            read_json('data/raw/*.json', filename = true, columns = {name: 'VARCHAR',
+            matches: 'STRUCT(round VARCHAR, date DATE, "time" VARCHAR, team1 VARCHAR, team2 VARCHAR, score JSON)[]'})

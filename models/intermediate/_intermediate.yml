@@ -1,0 +1,14 @@
+version: 2
+models:
+  - name: int_team_matches
+    description: Two rows per played match, one from each club's point of view.
+    data_tests:
+      - unique:
+          column_name: "match_id || '|' || team"
+    columns:
+      - name: half_time_state
+        description: Whether this club was leading, level or trailing at half-time.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [leading, level, trailing]

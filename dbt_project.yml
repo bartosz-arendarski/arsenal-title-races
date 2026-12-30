@@ -1,0 +1,15 @@
+name: arsenal_title_races
+version: "0.1.0"
+profile: arsenal_title_races
+require-dbt-version: ">=1.10.0"
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+models:
+  arsenal_title_races:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
