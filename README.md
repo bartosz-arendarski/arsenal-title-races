@@ -1,6 +1,6 @@
 # Where Arsenal's title challenges leaked points
 
-Where were Arsenal's Premier League title races won and lost? This dbt and DuckDB project rebuilds the sixteen finished seasons from 2010-11 to 2025-26, plus the current 2026-27 season, from raw match results to find out.
+Where were Arsenal's Premier League title races won and lost? This dbt and DuckDB project rebuilds the sixteen finished seasons from 2010-11 to 2025-26, plus the first five games of 2026-27, from raw match results to find out.
 
 ![Line chart of Arsenal's points gap after each game. In 2022-23 the lead peaks at 8 points and ends 5 behind. In 2025-26 it falls to 0 after game 33 and ends 7 ahead.](docs/title_race.svg)
 
@@ -131,4 +131,4 @@ Every pull request runs the same build and tests in GitHub Actions, and checks t
 
 ## Data
 
-Match results come from [openfootball/football.json](https://github.com/openfootball/football.json), which is in the public domain (CC0). This project was built with AI assistance.
+Match results come from [openfootball/football.json](https://github.com/openfootball/football.json), which is in the public domain (CC0). Its 2026-27 file was last updated on 22 September 2026, so this season stops after five games per club. The findings use finished seasons only. This project was built with AI assistance.
