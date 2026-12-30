@@ -2,7 +2,7 @@ with season_files as (
 
     select
         regexp_extract(filename, '(\d{4}-\d{2})\.json$', 1) as season,
-        unnest(matches) as match
+        unnest(matches) as fixture
     from {{ source('openfootball', 'season_files') }}
 
 ),
@@ -10,18 +10,18 @@ with season_files as (
 parsed as (
 
     select
-        season,
-        match.date as match_date,
-        cast(regexp_extract(match.round, '\d+') as integer) as matchday,
-        match.team1 as home_name,
-        match.team2 as away_name,
+        season_files.season,
+        fixture.date as match_date,
+        cast(regexp_extract(fixture.round, '\d+') as integer) as matchday,
+        fixture.team1 as home_name,
+        fixture.team2 as away_name,
         -- The source writes a score as {"ft": [h, a], "ht": [h, a]} or as a bare [h, a].
-        case json_type(match.score)
-            when 'ARRAY' then match.score
-            else match.score -> '$.ft'
+        case json_type(fixture.score)
+            when 'ARRAY' then fixture.score
+            else fixture.score -> '$.ft'
         end as full_time,
-        case json_type(match.score)
-            when 'OBJECT' then match.score -> '$.ht'
+        case json_type(fixture.score)
+            when 'OBJECT' then fixture.score -> '$.ht'
         end as half_time
     from season_files
 

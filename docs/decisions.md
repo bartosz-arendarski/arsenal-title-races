@@ -61,3 +61,18 @@ What was decided, why, and what was turned down. Newest at the bottom.
 - **Decision:** changes are proposed in pull requests and not merged automatically.
 - **Why:** `main` is the public version of the project. An open pull request doesn't stop the next item, because work can be stacked on it.
 - **Turned down:** merging as soon as CI passes. It is faster, but no person would have seen the change first.
+
+## 10. Check SQL style with SQLFluff
+
+- **Decision:** CI runs `sqlfluff lint` on `models` and `tests` before the build. The version is pinned in `requirements.txt`.
+- **Why:** style problems are caught by a tool, not by a reviewer. Pinning means a new release can't break the build by surprise.
+- **Turned down:** fixing style automatically in CI, because it would change code nobody has looked at. The dbt templater was also turned down: it has to compile the whole project, and the simpler Jinja one reads every file here.
+- **Rules changed:** column order is off, because the key comes first in each model even when it is calculated. `position` is allowed as a column name, because it is the clearest one.
+- **Check:** the first run found problems in eight files. After the fixes, all four models had exactly the same rows and columns as before.
+- **Limit:** SQL written inside YAML files, such as in unit tests, is not checked.
+
+## 11. Move the season refresh down the roadmap
+
+- **Decision:** the refresh now comes after dating the points deductions.
+- **Why:** the source file was identical to ours on 30 December 2026, so a refresh would change nothing yet.
+- **Turned down:** switching to another source for newer results. Two sources would need their club names and formats kept in step.

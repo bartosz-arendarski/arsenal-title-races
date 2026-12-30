@@ -67,9 +67,10 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 dbt build --profiles-dir .
 python scripts/draw_title_race_chart.py  # redraws the chart
+sqlfluff lint models tests               # checks SQL style
 ```
 
-Every pull request runs the same build and tests in GitHub Actions, and checks that the chart still matches the data.
+Every pull request runs the same build and tests in GitHub Actions, and checks the SQL style and that the chart still matches the data.
 
 ## Data
 
