@@ -1,0 +1,44 @@
+version: 2
+
+unit_tests:
+  - name: level_clubs_share_a_league_position
+    description: A and B are level on points, goal difference and goals scored, so both are 1st and C is 3rd.
+    model: fct_league_table
+    given:
+      - input: ref('int_team_matches')
+        rows:
+          - {season: 2025-26, team: A, points: 3, goals_for: 2, goals_against: 0, half_time_state: level}
+          - {season: 2025-26, team: B, points: 3, goals_for: 2, goals_against: 0, half_time_state: level}
+          - {season: 2025-26, team: C, points: 0, goals_for: 0, goals_against: 2, half_time_state: level}
+      - input: ref('points_adjustments')
+        rows: []
+    expect:
+      rows:
+        - {team: A, position: 1}
+        - {team: B, position: 1}
+        - {team: C, position: 3}
+
+  - name: deductions_count_from_the_decision_date
+    description: A loses 10 points on the day of game 2 and gets 4 back between games 2 and 3. B has no decisions.
+    model: fct_title_race
+    given:
+      - input: ref('int_team_matches')
+        rows:
+          - {match_id: m1, season: 2023-24, team: A, match_date: 2023-11-01, points: 3, goals_for: 1, goals_against: 0}
+          - {match_id: m2, season: 2023-24, team: A, match_date: 2023-11-08, points: 3, goals_for: 1, goals_against: 0}
+          - {match_id: m3, season: 2023-24, team: A, match_date: 2023-11-15, points: 3, goals_for: 1, goals_against: 0}
+          - {match_id: m1, season: 2023-24, team: B, match_date: 2023-11-01, points: 0, goals_for: 0, goals_against: 1}
+          - {match_id: m2, season: 2023-24, team: B, match_date: 2023-11-08, points: 0, goals_for: 0, goals_against: 1}
+          - {match_id: m3, season: 2023-24, team: B, match_date: 2023-11-15, points: 0, goals_for: 0, goals_against: 1}
+      - input: ref('points_adjustments')
+        rows:
+          - {season: 2023-24, team: A, decision_date: 2023-11-08, points_adjustment: -10}
+          - {season: 2023-24, team: A, decision_date: 2023-11-12, points_adjustment: 4}
+    expect:
+      rows:
+        - {team: A, game_number: 1, points: 3, position: 1, points_gap: 3}
+        - {team: A, game_number: 2, points: -4, position: 2, points_gap: -4}
+        - {team: A, game_number: 3, points: 3, position: 1, points_gap: 3}
+        - {team: B, game_number: 1, points: 0, position: 2, points_gap: -3}
+        - {team: B, game_number: 2, points: 0, position: 1, points_gap: 4}
+        - {team: B, game_number: 3, points: 0, position: 2, points_gap: -3}

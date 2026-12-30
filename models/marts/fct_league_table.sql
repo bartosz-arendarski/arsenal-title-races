@@ -42,26 +42,27 @@ adjusted as (
 
 )
 
+-- Whole numbers are cast because sum() returns HUGEINT, which Parquet cannot store as an integer.
 select
     season || '|' || team as team_season_id,
     season,
     team,
     -- rank(), not row_number(): clubs level on all three measures share a position.
-    rank() over (
+    cast(rank() over (
         partition by season order by points desc, goal_difference desc, goals_for desc
-    ) as position,
-    played,
-    won,
-    drawn,
-    lost,
-    goals_for,
-    goals_against,
-    goal_difference,
-    points_won,
-    points_adjustment,
-    points,
-    max(points) over (partition by season) - points as points_behind_leader,
-    matches_leading_ht,
-    3 * matches_leading_ht - coalesce(points_when_leading_ht, 0) as points_dropped_from_ht_lead,
+    ) as integer) as position,
+    cast(played as integer) as played,
+    cast(won as integer) as won,
+    cast(drawn as integer) as drawn,
+    cast(lost as integer) as lost,
+    cast(goals_for as integer) as goals_for,
+    cast(goals_against as integer) as goals_against,
+    cast(goal_difference as integer) as goal_difference,
+    cast(points_won as integer) as points_won,
+    cast(points_adjustment as integer) as points_adjustment,
+    cast(points as integer) as points,
+    cast(max(points) over (partition by season) - points as integer) as points_behind_leader,
+    cast(matches_leading_ht as integer) as matches_leading_ht,
+    cast(3 * matches_leading_ht - coalesce(points_when_leading_ht, 0) as integer) as points_dropped_from_ht_lead,
     min(played) over (partition by season) = 38 as is_season_complete
 from adjusted

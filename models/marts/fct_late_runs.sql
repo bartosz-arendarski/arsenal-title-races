@@ -15,7 +15,7 @@ late_points as (
     select
         season,
         team,
-        sum(points) as points_last_10
+        cast(sum(points) as integer) as points_last_10
     from numbered
     where games_from_end <= 10
     group by season, team

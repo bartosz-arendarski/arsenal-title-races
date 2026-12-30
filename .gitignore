@@ -1,6 +1,7 @@
 .venv/
 target/
 logs/
+exports/
 *.duckdb
 *.duckdb.wal
 .user.yml

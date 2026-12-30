@@ -110,3 +110,27 @@ What was decided, why, and what was turned down. Newest at the bottom.
 - **Why:** until now only Arsenal's rows were checked against anything outside the project. The title race depends just as much on the club Arsenal were chasing.
 - **Turned down:** copying all 20 clubs for every season. The top two are what the analysis uses, and 320 hand-copied rows would bring their own mistakes. Loading a second match results source was also turned down for now, because it needs its own club name mapping.
 - **Check:** it failed with one point changed and with a season removed. It also fails when a newly finished season has not been added.
+
+## 16. Offer the data as a star schema
+
+- **Decision:** three dimensions (`dim_season`, `dim_team`, `dim_date`) sit around the fact tables. dbt tests every link between them.
+- **Why:** Power BI works best when filters flow from small dimension tables to fact tables. A missing club or date would otherwise show up as a blank row in a report.
+- **Turned down:** one wide table. Season points would repeat on every match row, so adding them up would give wrong totals. Number keys were also turned down: names are already unique here, and are easier to check.
+
+## 17. Export Parquet files
+
+- **Decision:** a script writes one Parquet file per table and reads each back to check it.
+- **Why:** Power BI reads Parquet directly, and the files carry their column types. CSV files don't, so dates and numbers could be read differently on another computer.
+- **Turned down:** connecting Power BI to DuckDB, which needs an extra driver on each computer. Keeping the files in Git was also turned down, because they can be rebuilt at any time.
+
+## 18. Fix column names and types with contracts
+
+- **Decision:** every mart has an enforced dbt contract.
+- **Why:** DuckDB's `sum()` returns `HUGEINT`, which Parquet can't store as a whole number. Totals are now cast to integers, and the contract fails the build if one is missed.
+- **Turned down:** converting types in the export script. The tables and the files would then have different types.
+
+## 19. Put the rule for "top" in the model
+
+- **Decision:** `fct_title_race` has an `is_outright_leader` column, and a test checks the README's table against it.
+- **Why:** decision 4 existed only in the README. Anyone counting `position = 1` would have included joint leaders without knowing.
+- **Turned down:** explaining the rule in the Power BI guide only. Each report would then have to repeat the logic.

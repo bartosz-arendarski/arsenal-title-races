@@ -54,6 +54,8 @@ JSON files -> stg_matches -> int_team_matches -> fct_league_table
                                               -> fct_title_race
 
 fct_league_table, int_team_matches -> fct_late_runs
+
+All of these -> star schema -> Parquet files for Power BI
 ```
 
 - **`stg_matches`**: one row per fixture, with one spelling per club and one score format.
@@ -61,6 +63,10 @@ fct_league_table, int_team_matches -> fct_late_runs
 - **`fct_league_table`**: one row per club per season.
 - **`fct_title_race`**: one row per club, season and game played, with running points, position and the gap to first place (or to second, for the leader).
 - **`fct_late_runs`**: one row per club and finished season, with points from the last ten games next to the title rival's.
+- **`fct_team_matches`**: one row per club per match, for reports.
+- **`dim_season`, `dim_team`, `dim_date`**: the tables that reports filter by.
+
+[docs/power_bi.md](docs/power_bi.md) shows the star schema, the relationships and the measures for a Power BI report. Column names and types are fixed by dbt contracts, so a change that would break a report fails the build.
 
 `fct_title_race` lines clubs up by games played, not by date. On a given date one club may have played more games than another, which can make a lead look bigger than it is. The cost is that "after game 31" can fall on different dates for different clubs, so this is not the table as published on any one day.
 
@@ -73,7 +79,7 @@ In `fct_league_table` and `fct_title_race`, clubs level on points, goal differen
 - **56 spellings for 42 clubs.** A seed maps them, and a test fails if a new spelling appears.
 - **Points deductions.** Everton and Nottingham Forest lost points in 2023-24. Results alone give the wrong table, so a seed holds each decision with its date and a link to the Premier League's statement. In `fct_title_race` a decision counts from the club's first game on or after that date: Everton lost 10 points, got 4 back on appeal, then lost 2 more.
 
-One test compares Arsenal's calculated position and points with the official table for fifteen seasons. A second compares the champions and runners-up of all sixteen finished seasons, with their points, with published tables. Another checks that each club's running total in `fct_title_race` ends on its points in `fct_league_table`. Two more fail if exactly level clubs are given different positions, one for each table. The points deductions are checked against the final totals of both clubs, and a unit test checks that they start at the right game. The last ten games are checked against `fct_title_race`.
+One test compares Arsenal's calculated position and points with the official table for fifteen seasons. A second compares the champions and runners-up of all sixteen finished seasons, with their points, with published tables. Another checks that each club's running total in `fct_title_race` ends on its points in `fct_league_table`. Two more fail if exactly level clubs are given different positions, one for each table. The points deductions are checked against the final totals of both clubs, and a unit test checks that they start at the right game. The last ten games are checked against `fct_title_race`, and the title race table above is checked against the data.
 
 The reasons behind the main choices, and the alternatives turned down, are in [docs/decisions.md](docs/decisions.md).
 
@@ -84,6 +90,7 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 dbt build --profiles-dir .
 python scripts/draw_title_race_chart.py  # redraws the chart
+python scripts/export_for_power_bi.py    # writes Parquet files to exports/
 sqlfluff lint models tests               # checks SQL style
 ```
 

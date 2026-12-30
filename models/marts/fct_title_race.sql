@@ -86,12 +86,13 @@ select
     season || '|' || team || '|' || game_number as team_game_id,
     season,
     team,
-    game_number,
+    cast(game_number as integer) as game_number,
     match_date,
-    points,
-    goal_difference,
-    goals_for,
-    position,
+    cast(points as integer) as points,
+    cast(goal_difference as integer) as goal_difference,
+    cast(goals_for as integer) as goals_for,
+    cast(position as integer) as position,
     -- Positive: ahead of second place. Negative: behind first place.
-    case when position = 1 then points - second_points else points - best_points end as points_gap
+    cast(case when position = 1 then points - second_points else points - best_points end as integer) as points_gap,
+    position = 1 and count(*) over (partition by season, game_number, position) = 1 as is_outright_leader
 from ranked
