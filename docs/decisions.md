@@ -171,3 +171,9 @@ What was decided, why, and what was turned down. Newest at the bottom.
 - **Added:** two unit tests and three data tests. All 21 mistakes are now caught.
 - **Turned down:** running it on every pull request. It takes about a minute and matters only when a model changes, so it is run by hand.
 - **Limit:** it covers the mistakes listed, not every possible one.
+
+## 25. Say when a finding is unusual
+
+- **Decision:** the README compares champions with runners-up over all sixteen seasons, next to the 2024-25 and 2025-26 findings.
+- **Why:** two striking seasons could suggest that half-time leads decide titles. Over sixteen seasons they don't: the averages are 4.6 and 4.9 points.
+- **Turned down:** showing only the two striking seasons. The numbers would be right and the impression wrong.

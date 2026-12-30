@@ -4,6 +4,8 @@ Open items, in order. Each has a clear finish line.
 
 1. **Refresh the current season.** Run `scripts/refresh_data.sh 2026-27`. Done when the build passes, any new club spelling is in the `team_names` seed, and the README still holds. Waiting on the source: on 30 December 2026 its file was identical to ours, with five games per club.
 
+2. **Build the report in Power BI Desktop.** Load the export, add the relationships and measures from `docs/power_bi.md`, and check them against its reference values. Done when the values match and a screenshot is in the README. Blocked here: Power BI Desktop needs Windows.
+
 ## Done
 
 - Title race model, game by game.
@@ -18,3 +20,4 @@ Open items, in order. Each has a clear finish line.
 - Source faults caught by tests, and a weekly check of the newest source file.
 - Half-time leads compared across clubs, and the README opened with the findings.
 - Tests checked with 21 deliberate mistakes in the models.
+- Champions compared with runners-up on half-time leads.
