@@ -1,0 +1,43 @@
+/// One row per club.
+table dim_team
+
+	/// Club name, spelled one way across all seasons.
+	column team
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: team
+
+	/// First season in this data, not in the club's history.
+	column first_season
+		dataType: string
+		summarizeBy: none
+		sourceColumn: first_season
+
+	/// Last season in this data.
+	column last_season
+		dataType: string
+		summarizeBy: none
+		sourceColumn: last_season
+
+	/// Seasons in this data, the current one included.
+	column seasons_played
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: seasons_played
+
+	/// Titles won in the finished seasons of this data.
+	column titles
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: titles
+
+	partition dim_team = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ExportFolder & "\dim_team.parquet"))
+				in
+				    Source

@@ -1,0 +1,69 @@
+/// One row per club and finished season: points won in the last ten games, next to the title rival's. The rival is the champion, or the runner-up when the club won the title. Points deductions are not included.
+table fct_late_runs
+
+	/// Points in the last ten games minus the title rival's. Ignores dates.
+	measure 'Late Swing' = SUM ( fct_late_runs[points_swing] )
+		formatString: 0
+
+	/// Season and club.
+	column team_season_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: team_season_id
+
+	/// Season, such as 2025-26.
+	column season
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: season
+
+	/// Club name.
+	column team
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: team
+
+	/// Final league position.
+	column position
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: position
+
+	/// Points won in the last ten games.
+	column points_last_10
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: points_last_10
+
+	/// The champion, or the runner-up when the club won the title.
+	column rival
+		dataType: string
+		summarizeBy: none
+		sourceColumn: rival
+
+	/// Points the rival won in its last ten games.
+	column rival_points_last_10
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: rival_points_last_10
+
+	/// Points won in the last ten games minus the rival's. Negative means the rival gained on the club.
+	column points_swing
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: points_swing
+
+	partition fct_late_runs = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ExportFolder & "\fct_late_runs.parquet"))
+				in
+				    Source

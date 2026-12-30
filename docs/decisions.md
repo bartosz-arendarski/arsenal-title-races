@@ -177,3 +177,17 @@ What was decided, why, and what was turned down. Newest at the bottom.
 - **Decision:** the README compares champions with runners-up over all sixteen seasons, next to the 2024-25 and 2025-26 findings.
 - **Why:** two striking seasons could suggest that half-time leads decide titles. Over sixteen seasons they don't: the averages are 4.6 and 4.9 points.
 - **Turned down:** showing only the two striking seasons. The numbers would be right and the impression wrong.
+
+## 26. Keep the Power BI report in the repo as text
+
+- **Decision:** `power_bi/` is a Power BI project. The model is TMDL and the report is JSON.
+- **Why:** a `.pbix` file is binary, so a pull request can't show what changed. Text can be reviewed and tested like the SQL.
+- **Checked:** Microsoft's library reads the model in GitHub Actions. A script then compares it with the tables, the guide and Microsoft's report schemas. With 15 deliberate faults in the project, the checks caught 14. The last one, a listed table without a file, now has its own check.
+- **Limit:** nothing here runs DAX, so the measures and the look of the page are unproven until someone opens the project in Power BI Desktop. The README says so.
+- **Turned down:** installing Power BI Desktop on a GitHub machine. It means accepting Microsoft's licence terms for someone else, and it is heavy for one check.
+- **Turned down:** an unofficial DAX engine. If it disagreed with Power BI, it would be hard to say which was wrong.
+
+## 27. Explicit measures only
+
+- **Decision:** no number column adds itself up in a report. Every total is a named measure.
+- **Why:** `fct_title_race` holds running totals, so dragging in `points` would add the same points many times. The model turns that off instead of relying on people to remember.

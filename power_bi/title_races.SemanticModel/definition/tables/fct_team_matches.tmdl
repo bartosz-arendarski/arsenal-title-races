@@ -1,0 +1,121 @@
+/// Two rows per played match, one from each club's side.
+table fct_team_matches
+
+	/// Points from results, before deductions.
+	measure 'Points Won' = SUM ( fct_team_matches[points] )
+		formatString: 0
+
+	/// Two for each draw and three for each defeat after leading at half-time.
+	measure 'Points Dropped From Half-Time Leads' = SUM ( fct_team_matches[points_dropped_from_ht_lead] )
+		formatString: 0
+
+	/// Match and club.
+	column team_match_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: team_match_id
+
+	/// Season, home club and away club.
+	column match_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: match_id
+
+	/// Season, such as 2025-26.
+	column season
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: season
+
+	/// Date of the match.
+	column match_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: match_date
+
+	/// Round number in the source.
+	column matchday
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: matchday
+
+	/// Club name.
+	column team
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: team
+
+	/// The other club.
+	column opponent
+		dataType: string
+		summarizeBy: none
+		sourceColumn: opponent
+
+	/// True when the club played at home.
+	column is_home
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_home
+
+	/// Goals scored.
+	column goals_for
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: goals_for
+
+	/// Goals conceded.
+	column goals_against
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: goals_against
+
+	/// Goals scored by half-time.
+	column goals_for_ht
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: goals_for_ht
+
+	/// Goals conceded by half-time.
+	column goals_against_ht
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: goals_against_ht
+
+	/// Leading, level or trailing at half-time.
+	column half_time_state
+		dataType: string
+		summarizeBy: none
+		sourceColumn: half_time_state
+
+	/// Points from the result: 3, 1 or 0. Deductions are not included.
+	column points
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: points
+
+	/// Points lost after leading at half-time (2 for a draw, 3 for a defeat). Zero when not leading.
+	column points_dropped_from_ht_lead
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: points_dropped_from_ht_lead
+
+	partition fct_team_matches = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ExportFolder & "\fct_team_matches.parquet"))
+				in
+				    Source

@@ -1,0 +1,190 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "season_table",
+  "position": {
+    "x": 32,
+    "y": 436,
+    "z": 3000,
+    "width": 1216,
+    "height": 264,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_season"
+                    }
+                  },
+                  "Property": "season"
+                }
+              },
+              "queryRef": "dim_season.season",
+              "nativeQueryRef": "season"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_team_matches"
+                    }
+                  },
+                  "Property": "Points Won"
+                }
+              },
+              "queryRef": "fct_team_matches.Points Won",
+              "nativeQueryRef": "Points Won"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_league_table"
+                    }
+                  },
+                  "Property": "Points Deducted"
+                }
+              },
+              "queryRef": "fct_league_table.Points Deducted",
+              "nativeQueryRef": "Points Deducted"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_league_table"
+                    }
+                  },
+                  "Property": "Final Points"
+                }
+              },
+              "queryRef": "fct_league_table.Final Points",
+              "nativeQueryRef": "Final Points"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_team_matches"
+                    }
+                  },
+                  "Property": "Points Dropped From Half-Time Leads"
+                }
+              },
+              "queryRef": "fct_team_matches.Points Dropped From Half-Time Leads",
+              "nativeQueryRef": "Points Dropped From Half-Time Leads"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_title_race"
+                    }
+                  },
+                  "Property": "Games On Top"
+                }
+              },
+              "queryRef": "fct_title_race.Games On Top",
+              "nativeQueryRef": "Games On Top"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_title_race"
+                    }
+                  },
+                  "Property": "Biggest Lead"
+                }
+              },
+              "queryRef": "fct_title_race.Biggest Lead",
+              "nativeQueryRef": "Biggest Lead"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_late_runs"
+                    }
+                  },
+                  "Property": "Late Swing"
+                }
+              },
+              "queryRef": "fct_late_runs.Late Swing",
+              "nativeQueryRef": "Late Swing"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_season"
+                  }
+                },
+                "Property": "season"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Season by season'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

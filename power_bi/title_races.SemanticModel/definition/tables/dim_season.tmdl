@@ -1,0 +1,52 @@
+/// One row per season.
+table dim_season
+
+	/// Season, such as 2025-26.
+	column season
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: season
+		sortByColumn: start_year
+
+	/// Year the season started. Use it to sort seasons.
+	column start_year
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: start_year
+
+	/// Date of the first match.
+	column first_match_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: first_match_date
+
+	/// Date of the last match, played or planned.
+	column last_match_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: last_match_date
+
+	/// Matches with a result. A finished season has 380.
+	column matches_played
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: matches_played
+
+	/// True when every match has a result.
+	column is_season_complete
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_season_complete
+
+	partition dim_season = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ExportFolder & "\dim_season.parquet"))
+				in
+				    Source

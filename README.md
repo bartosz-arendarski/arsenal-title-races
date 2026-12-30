@@ -13,7 +13,8 @@ Where were Arsenal's Premier League title races won and lost? This dbt and DuckD
 
 **How it's built**
 
-- Seven tested tables with fixed column names and types, in a star schema that exports to [Power BI](docs/power_bi.md).
+- Seven tested tables with fixed column names and types, in a star schema.
+- A [Power BI project](docs/power_bi.md) stored as text (TMDL), with its model, measures and a report page. Microsoft's own library reads the model on every change. It hasn't been opened in Power BI Desktop yet.
 - Checked against published final tables, and against simulated faults in the source data. The tests also caught all 21 mistakes put into the code on purpose.
 - Every pull request is built and tested in GitHub Actions. [Each main choice is explained](docs/decisions.md), with what was turned down.
 
@@ -84,7 +85,7 @@ All of these -> star schema -> Parquet files for Power BI
 - **`fct_team_matches`**: one row per club per match, for reports.
 - **`dim_season`, `dim_team`, `dim_date`**: the tables that reports filter by.
 
-[docs/power_bi.md](docs/power_bi.md) shows the star schema, the relationships and the measures for a Power BI report. Column names and types are fixed by dbt contracts, so a change that would break a report fails the build.
+[docs/power_bi.md](docs/power_bi.md) explains the Power BI project in `power_bi/`: the star schema, the relationships and the measures. Column names and types are fixed by dbt contracts, so a change that would break a report fails the build.
 
 `fct_title_race` lines clubs up by games played, not by date. On a given date one club may have played more games than another, which can make a lead look bigger than it is. The cost is that "after game 31" can fall on different dates for different clubs, so this is not the table as published on any one day.
 

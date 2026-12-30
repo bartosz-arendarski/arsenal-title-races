@@ -7,3 +7,6 @@ exports/
 .user.yml
 .DS_Store
 notes/
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+model.json
