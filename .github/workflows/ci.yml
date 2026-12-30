@@ -17,6 +17,8 @@ jobs:
       - run: pip install -r requirements.txt
       - run: sqlfluff lint models tests
       - run: dbt build --profiles-dir .
+      - name: Check the Power BI export
+        run: python scripts/export_for_power_bi.py
       - name: Check that the chart matches the data
         run: |
           python scripts/draw_title_race_chart.py
