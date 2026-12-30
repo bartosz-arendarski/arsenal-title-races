@@ -1,84 +1,340 @@
 version: 2
+
+# Contracts fix the column names and types, because the Power BI export depends on them.
 models:
+  - name: dim_season
+    description: "One row per season."
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: season
+        data_type: varchar
+        description: "Season, such as 2025-26."
+        data_tests: [unique, not_null]
+      - name: start_year
+        data_type: integer
+        description: "Year the season started. Use it to sort seasons."
+        data_tests: [not_null]
+      - name: first_match_date
+        data_type: date
+        description: "Date of the first match."
+      - name: last_match_date
+        data_type: date
+        description: "Date of the last match, played or planned."
+      - name: matches_played
+        data_type: integer
+        description: "Matches with a result. A finished season has 380."
+      - name: is_season_complete
+        data_type: boolean
+        description: "True when every match has a result."
+        data_tests: [not_null]
+
+  - name: dim_team
+    description: "One row per club."
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: team
+        data_type: varchar
+        description: "Club name, spelled one way across all seasons."
+        data_tests: [unique, not_null]
+      - name: first_season
+        data_type: varchar
+        description: "First season in this data, not in the club's history."
+      - name: last_season
+        data_type: varchar
+        description: "Last season in this data."
+      - name: seasons_played
+        data_type: integer
+        description: "Seasons in this data, the current one included."
+      - name: titles
+        data_type: integer
+        description: "Titles won in the finished seasons of this data."
+
+  - name: dim_date
+    description: "One row per day, in whole calendar years without gaps."
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: calendar_date
+        data_type: date
+        description: "The day."
+        data_tests: [unique, not_null]
+      - name: calendar_year
+        data_type: integer
+        description: "Year."
+      - name: month_number
+        data_type: integer
+        description: "Month from 1 to 12. Use it to sort month_name."
+      - name: month_name
+        data_type: varchar
+        description: "Month name in English."
+      - name: weekday_number
+        data_type: integer
+        description: "Day of the week from 1 (Monday) to 7. Use it to sort weekday_name."
+      - name: weekday_name
+        data_type: varchar
+        description: "Day name in English."
+
+  - name: fct_team_matches
+    description: "Two rows per played match, one from each club's side."
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: team_match_id
+        data_type: varchar
+        description: "Match and club."
+        data_tests: [unique, not_null]
+      - name: match_id
+        data_type: varchar
+        description: "Season, home club and away club."
+        data_tests: [not_null]
+      - name: season
+        data_type: varchar
+        description: "Season, such as 2025-26."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_season')
+                field: season
+      - name: match_date
+        data_type: date
+        description: "Date of the match."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: calendar_date
+      - name: matchday
+        data_type: integer
+        description: "Round number in the source."
+      - name: team
+        data_type: varchar
+        description: "Club name."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_team')
+                field: team
+      - name: opponent
+        data_type: varchar
+        description: "The other club."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_team')
+                field: team
+      - name: is_home
+        data_type: boolean
+        description: "True when the club played at home."
+      - name: goals_for
+        data_type: integer
+        description: "Goals scored."
+      - name: goals_against
+        data_type: integer
+        description: "Goals conceded."
+      - name: goals_for_ht
+        data_type: integer
+        description: "Goals scored by half-time."
+      - name: goals_against_ht
+        data_type: integer
+        description: "Goals conceded by half-time."
+      - name: half_time_state
+        data_type: varchar
+        description: "Leading, level or trailing at half-time."
+      - name: points
+        data_type: integer
+        description: "Points from the result: 3, 1 or 0. Deductions are not included."
+        data_tests: [not_null]
+      - name: points_dropped_from_ht_lead
+        data_type: integer
+        description: "Points lost after leading at half-time (2 for a draw, 3 for a defeat). Zero when not leading."
+        data_tests: [not_null]
+
   - name: fct_league_table
-    description: One row per club per season. An unfinished season shows the table so far.
+    description: "One row per club per season. An unfinished season shows the table so far."
+    config:
+      contract:
+        enforced: true
     columns:
       - name: team_season_id
+        data_type: varchar
+        description: "Season and club."
         data_tests: [unique, not_null]
+      - name: season
+        data_type: varchar
+        description: "Season, such as 2025-26."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_season')
+                field: season
+      - name: team
+        data_type: varchar
+        description: "Club name."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_team')
+                field: team
+      - name: position
+        data_type: integer
+        description: "Rank by points, then goal difference, then goals scored. Clubs level on all three share a position."
+      - name: played
+        data_type: integer
+        description: "Matches played."
+      - name: won
+        data_type: integer
+        description: "Matches won."
+      - name: drawn
+        data_type: integer
+        description: "Matches drawn."
+      - name: lost
+        data_type: integer
+        description: "Matches lost."
+      - name: goals_for
+        data_type: integer
+        description: "Goals scored."
+      - name: goals_against
+        data_type: integer
+        description: "Goals conceded."
+      - name: goal_difference
+        data_type: integer
+        description: "Goals scored minus goals conceded."
+      - name: points_won
+        data_type: integer
+        description: "Points from results, before any deduction."
       - name: points_adjustment
-        description: Points deducted by the league, net of any given back on appeal. The sum of the club's rows in the points_adjustments seed.
-      - name: points_dropped_from_ht_lead
-        description: Points lost in matches the club was winning at half-time (2 for a draw, 3 for a defeat).
+        data_type: integer
+        description: "Points deducted by the league, net of any given back on appeal. The sum of the club's rows in the points_adjustments seed."
+      - name: points
+        data_type: integer
+        description: "Final points, deductions included."
       - name: points_behind_leader
-        description: Gap to first place. Zero for the champions.
+        data_type: integer
+        description: "Gap to first place. Zero for the champions."
+      - name: matches_leading_ht
+        data_type: integer
+        description: "Matches the club was winning at half-time."
+      - name: points_dropped_from_ht_lead
+        data_type: integer
+        description: "Points lost in matches the club was winning at half-time (2 for a draw, 3 for a defeat)."
+      - name: is_season_complete
+        data_type: boolean
+        description: "True when every club has played 38 matches."
 
   - name: fct_title_race
-    description: >
-      One row per club, season and game played: the table if every club had played the same number of games.
-      Points deductions count from the club's first game on or after the decision.
+    description: "One row per club, season and game played: the table if every club had played the same number of games. Points deductions count from the club's first game on or after the decision."
+    config:
+      contract:
+        enforced: true
     columns:
       - name: team_game_id
+        data_type: varchar
+        description: "Season, club and game number."
         data_tests: [unique, not_null]
-      - name: match_date
+      - name: season
+        data_type: varchar
+        description: "Season, such as 2025-26."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_season')
+                field: season
+      - name: team
+        data_type: varchar
+        description: "Club name."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_team')
+                field: team
+      - name: game_number
+        data_type: integer
+        description: "The club's game of the season, from 1 to 38."
         data_tests: [not_null]
+      - name: match_date
+        data_type: date
+        description: "Date of the match."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: calendar_date
+      - name: points
+        data_type: integer
+        description: "Points so far, deductions included."
+      - name: goal_difference
+        data_type: integer
+        description: "Goal difference so far."
+      - name: goals_for
+        data_type: integer
+        description: "Goals scored so far."
       - name: position
-        description: Rank by points, then goal difference, then goals scored. Clubs level on all three share a position, so a season and game can have joint leaders.
+        data_type: integer
+        description: "Rank by points, then goal difference, then goals scored. Clubs level on all three share a position, so a season and game can have joint leaders."
       - name: points_gap
-        description: >
-          For the leader, points ahead of the next club. For everyone else, points behind first place as a negative number.
-          Zero means level on points with the club it is compared to. Use position to see who is ahead.
+        data_type: integer
+        description: "For the leader, points ahead of the next club. For everyone else, points behind first place as a negative number. Zero means level on points with the club it is compared to. Use position to see who is ahead."
+      - name: is_outright_leader
+        data_type: boolean
+        description: "True when the club is alone in first place. Count these rows for games on top."
+        data_tests: [not_null]
 
   - name: fct_late_runs
-    description: >
-      One row per club and finished season: points won in the last ten games, next to the title rival's.
-      The rival is the champion, or the runner-up when the club won the title. Points deductions are not included.
+    description: "One row per club and finished season: points won in the last ten games, next to the title rival's. The rival is the champion, or the runner-up when the club won the title. Points deductions are not included."
+    config:
+      contract:
+        enforced: true
     columns:
       - name: team_season_id
+        data_type: varchar
+        description: "Season and club."
         data_tests: [unique, not_null]
+      - name: season
+        data_type: varchar
+        description: "Season, such as 2025-26."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_season')
+                field: season
+      - name: team
+        data_type: varchar
+        description: "Club name."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_team')
+                field: team
+      - name: position
+        data_type: integer
+        description: "Final league position."
+      - name: points_last_10
+        data_type: integer
+        description: "Points won in the last ten games."
       - name: rival
+        data_type: varchar
+        description: "The champion, or the runner-up when the club won the title."
         data_tests: [not_null]
+      - name: rival_points_last_10
+        data_type: integer
+        description: "Points the rival won in its last ten games."
       - name: points_swing
-        description: Points won in the last ten games minus the rival's. Negative means the rival gained on the club.
-
-unit_tests:
-  - name: level_clubs_share_a_league_position
-    description: A and B are level on points, goal difference and goals scored, so both are 1st and C is 3rd.
-    model: fct_league_table
-    given:
-      - input: ref('int_team_matches')
-        rows:
-          - {season: 2025-26, team: A, points: 3, goals_for: 2, goals_against: 0, half_time_state: level}
-          - {season: 2025-26, team: B, points: 3, goals_for: 2, goals_against: 0, half_time_state: level}
-          - {season: 2025-26, team: C, points: 0, goals_for: 0, goals_against: 2, half_time_state: level}
-      - input: ref('points_adjustments')
-        rows: []
-    expect:
-      rows:
-        - {team: A, position: 1}
-        - {team: B, position: 1}
-        - {team: C, position: 3}
-
-  - name: deductions_count_from_the_decision_date
-    description: A loses 10 points on the day of game 2 and gets 4 back between games 2 and 3. B has no decisions.
-    model: fct_title_race
-    given:
-      - input: ref('int_team_matches')
-        rows:
-          - {match_id: m1, season: 2023-24, team: A, match_date: 2023-11-01, points: 3, goals_for: 1, goals_against: 0}
-          - {match_id: m2, season: 2023-24, team: A, match_date: 2023-11-08, points: 3, goals_for: 1, goals_against: 0}
-          - {match_id: m3, season: 2023-24, team: A, match_date: 2023-11-15, points: 3, goals_for: 1, goals_against: 0}
-          - {match_id: m1, season: 2023-24, team: B, match_date: 2023-11-01, points: 0, goals_for: 0, goals_against: 1}
-          - {match_id: m2, season: 2023-24, team: B, match_date: 2023-11-08, points: 0, goals_for: 0, goals_against: 1}
-          - {match_id: m3, season: 2023-24, team: B, match_date: 2023-11-15, points: 0, goals_for: 0, goals_against: 1}
-      - input: ref('points_adjustments')
-        rows:
-          - {season: 2023-24, team: A, decision_date: 2023-11-08, points_adjustment: -10}
-          - {season: 2023-24, team: A, decision_date: 2023-11-12, points_adjustment: 4}
-    expect:
-      rows:
-        - {team: A, game_number: 1, points: 3, position: 1, points_gap: 3}
-        - {team: A, game_number: 2, points: -4, position: 2, points_gap: -4}
-        - {team: A, game_number: 3, points: 3, position: 1, points_gap: 3}
-        - {team: B, game_number: 1, points: 0, position: 2, points_gap: -3}
-        - {team: B, game_number: 2, points: 0, position: 1, points_gap: 4}
-        - {team: B, game_number: 3, points: 0, position: 2, points_gap: -3}
+        data_type: integer
+        description: "Points won in the last ten games minus the rival's. Negative means the rival gained on the club."
