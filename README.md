@@ -81,6 +81,8 @@ In `fct_league_table` and `fct_title_race`, clubs level on points, goal differen
 
 One test compares Arsenal's calculated position and points with the official table for fifteen seasons. A second compares the champions and runners-up of all sixteen finished seasons, with their points, with published tables. Another checks that each club's running total in `fct_title_race` ends on its points in `fct_league_table`. Two more fail if exactly level clubs are given different positions, one for each table. The points deductions are checked against the final totals of both clubs, and a unit test checks that they start at the right game. The last ten games are checked against `fct_title_race`, and the title race table above is checked against the data.
 
+Two tests guard against changes in the source: every score in the files must be read, and every season must have all 380 fixtures. Each Monday, GitHub Actions also builds the project against the newest source file, without changing the repo.
+
 The reasons behind the main choices, and the alternatives turned down, are in [docs/decisions.md](docs/decisions.md).
 
 ## Run it

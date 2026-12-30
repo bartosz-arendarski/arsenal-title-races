@@ -134,3 +134,17 @@ What was decided, why, and what was turned down. Newest at the bottom.
 - **Decision:** `fct_title_race` has an `is_outright_leader` column, and a test checks the README's table against it.
 - **Why:** decision 4 existed only in the README. Anyone counting `position = 1` would have included joint leaders without knowing.
 - **Turned down:** explaining the rule in the Power BI guide only. Each report would then have to repeat the logic.
+
+## 20. Fail when the source changes shape
+
+- **Decision:** two tests compare the source files with the staging model. Every score must be read, and every season must have 380 fixtures.
+- **Why:** five source faults were simulated, and three passed unnoticed: a score written as text, a renamed score field and a missing match. An unreadable score looked the same as a match not played yet.
+- **Turned down:** reading more score formats in advance. A format nobody has seen can only be guessed at, and a failed build is safer than a wrong guess.
+- **Check:** all five simulated faults now fail the build.
+
+## 21. Check the source weekly without changing the repo
+
+- **Decision:** a GitHub Actions job builds against the newest file every Monday and on request. It has read-only access.
+- **Why:** a change at the source is found within a week, not in the middle of a refresh.
+- **Turned down:** committing new data automatically. The README's text would not follow the numbers, and new results should be read before they are published. A daily run was also turned down, because the source changes much less often.
+- **Limit:** it checks the newest season already in `data/raw`, so a new season's file must be added by hand once. GitHub also turns off scheduled jobs in a repo with no activity for 60 days.

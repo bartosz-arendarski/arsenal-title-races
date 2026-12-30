@@ -1,0 +1,29 @@
+name: source check
+# Builds the project against the newest source file, so a change there is noticed before a refresh.
+# It can't change the repo: if new results are ready, the run's summary says so.
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Download the newest season
+        run: |
+          season="$(basename "$(ls data/raw/*.json | sort | tail -1)" .json)"
+          scripts/refresh_data.sh "$season"
+          if git diff --quiet -- data/raw; then
+            echo "No new results for $season." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "New data for $season. Run \`scripts/refresh_data.sh $season\` to use it." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - run: dbt build --profiles-dir .
