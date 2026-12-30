@@ -1,1 +1,2 @@
 dbt-duckdb==1.12.0
+sqlfluff==4.6.1
