@@ -54,29 +54,27 @@ guide as (
             ('2022-23', 'Arsenal', 84, 0, 84, 6, 29, 8, -10),
             ('2023-24', 'Arsenal', 89, 0, 89, 0, 7, 2, -3),
             ('2024-25', 'Arsenal', 74, 0, 74, 17, null, null, 2),
-            ('2025-26', 'Arsenal', 85, 0, 85, 2, 32, 7, 5)
+            ('2025-26', 'Arsenal', 85, 0, 85, 2, 32, 7, 5),
+            ('2023-24', 'Everton', 48, -8, 40, 5, null, null, -11),
+            ('2023-24', 'Nottingham Forest', 36, -4, 32, 5, null, null, -16)
     ) as typed (
         season, team, points_won, points_deducted, final_points,
         points_dropped, games_on_top, biggest_lead, late_swing
     )
 
-),
-
-deductions as (
-
-    select *
-    from (
-        values
-            ('2023-24', 'Everton', 48, -8, 40),
-            ('2023-24', 'Nottingham Forest', 36, -4, 32)
-    ) as typed (season, team, points_won, points_deducted, final_points)
-
 )
 
-(select * from guide except select * from actual)
-union all by name
-(
-    select * from deductions
-    except
-    select season, team, points_won, points_deducted, final_points from actual
-)
+select
+    guide.season,
+    guide.team
+from guide
+left join actual
+    on guide.season = actual.season and guide.team = actual.team
+where
+    guide.points_won is distinct from actual.points_won
+    or guide.points_deducted is distinct from actual.points_deducted
+    or guide.final_points is distinct from actual.final_points
+    or guide.points_dropped is distinct from actual.points_dropped
+    or guide.games_on_top is distinct from actual.games_on_top
+    or guide.biggest_lead is distinct from actual.biggest_lead
+    or guide.late_swing is distinct from actual.late_swing

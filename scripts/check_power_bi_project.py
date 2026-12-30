@@ -16,6 +16,7 @@ from referencing.jsonschema import DRAFT7
 
 ROOT = Path(__file__).resolve().parent.parent
 PROJECT = ROOT / "power_bi"
+MODEL = PROJECT / "title_races.SemanticModel/definition"
 TYPES = {"VARCHAR": "string", "INTEGER": "int64", "DATE": "dateTime", "BOOLEAN": "boolean"}
 SCHEMAS = "https://developer.microsoft.com/json-schemas/"
 
@@ -33,6 +34,10 @@ def check_columns(tables, db):
     built = {row[0] for row in db.execute("show tables").fetchall() if row[0].startswith(("dim_", "fct_"))}
     if built != set(tables):
         yield f"tables differ: {sorted(built ^ set(tables))}"
+    # Microsoft's library ignores a listed table that has no file, so compare the list here.
+    listed = re.findall(r"^ref table (\w+)", (MODEL / "model.tmdl").read_text(), re.M)
+    if set(listed) != set(tables):
+        yield f"model.tmdl lists other tables: {sorted(set(listed) ^ set(tables))}"
     for name in built & set(tables):
         expected = {row[0]: TYPES[row[1]] for row in db.execute(f"describe {name}").fetchall()}
         found = {column["sourceColumn"]: column["dataType"] for column in tables[name]["columns"]}
@@ -44,10 +49,14 @@ def check_columns(tables, db):
             yield f"{name}: reads another table's file"
 
 
-def check_relationships(relationships, db):
+def check_relationships(relationships, tables, db):
     """Each one must run from many rows to one, with no value missing on the one side."""
+    types = {(name, column["name"]): column["dataType"] for name in tables for column in tables[name]["columns"]}
     for link in relationships:
         many, key = f"{link['fromTable']}.{link['fromColumn']}", f"{link['toTable']}.{link['toColumn']}"
+        if types[link["fromTable"], link["fromColumn"]] != types[link["toTable"], link["toColumn"]]:
+            yield f"{many} to {key}: the types differ"
+            continue
         repeats, missing = db.execute(
             f"select (select count(*) - count(distinct {link['toColumn']}) from {link['toTable']}), "
             f"(select count(*) from {link['fromTable']} where {link['fromColumn']} not in "
@@ -123,7 +132,7 @@ def main(model_file):
     with duckdb.connect(str(ROOT / "arsenal.duckdb"), read_only=True) as db:
         problems = [
             *check_columns(tables, db),
-            *check_relationships(model["relationships"], db),
+            *check_relationships(model["relationships"], tables, db),
             *check_measures(measures, fields),
             *check_report(report_fields),
         ]

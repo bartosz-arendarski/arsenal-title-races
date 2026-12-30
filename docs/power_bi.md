@@ -86,18 +86,13 @@ Late Swing = SUM ( fct_late_runs[points_swing] )
 
 ## Reference values
 
-Arsenal, by season:
+| Club | Season | Points Won | Points Deducted | Final Points | Points Dropped From Half-Time Leads | Games On Top | Biggest Lead | Late Swing |
+|---|---|---|---|---|---|---|---|---|
+| Arsenal | 2022-23 | 84 | 0 | 84 | 6 | 29 | 8 | -10 |
+| Arsenal | 2023-24 | 89 | 0 | 89 | 0 | 7 | 2 | -3 |
+| Arsenal | 2024-25 | 74 | 0 | 74 | 17 | blank | blank | 2 |
+| Arsenal | 2025-26 | 85 | 0 | 85 | 2 | 32 | 7 | 5 |
+| Everton | 2023-24 | 48 | -8 | 40 | 5 | blank | blank | -11 |
+| Nottingham Forest | 2023-24 | 36 | -4 | 32 | 5 | blank | blank | -16 |
 
-| Season | Points Won | Points Dropped From Half-Time Leads | Games On Top | Biggest Lead | Late Swing |
-|---|---|---|---|---|---|
-| 2022-23 | 84 | 6 | 29 | 8 | -10 |
-| 2023-24 | 89 | 0 | 7 | 2 | -3 |
-| 2024-25 | 74 | 17 | blank | blank | 2 |
-| 2025-26 | 85 | 2 | 32 | 7 | 5 |
-
-Points deductions in 2023-24:
-
-| Club | Points Won | Points Deducted | Final Points |
-|---|---|---|---|
-| Everton | 48 | -8 | 40 |
-| Nottingham Forest | 36 | -4 | 32 |
+These come from the built tables, and a test fails if they change.
