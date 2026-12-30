@@ -9,7 +9,7 @@ table fct_title_race
 	measure 'Biggest Lead' = CALCULATE ( MAX ( fct_title_race[points_gap] ), fct_title_race[is_outright_leader] = TRUE () )
 		formatString: 0
 
-	/// Points ahead of second place, or behind first. Blank unless one club, season and game is selected.
+	/// Points ahead of second place, or behind first. Blank unless one club, season and game is in view.
 	measure 'Points Gap' = IF ( HASONEVALUE ( fct_title_race[team_game_id] ), MAX ( fct_title_race[points_gap] ) )
 		formatString: 0
 

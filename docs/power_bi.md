@@ -2,7 +2,7 @@
 
 `python scripts/export_for_power_bi.py` writes seven Parquet files to `exports/`. It reads each file back and stops if a column, type or value has changed.
 
-`power_bi/` holds the report as a Power BI project: the model, the measures and one page, all as text files that show up clearly in a pull request.
+`power_bi/` holds the report as a Power BI project: the model, the measures and one page, all as text files (TMDL and JSON) that show up clearly in a pull request.
 
 **It has not been opened in Power BI Desktop yet**, which needs Windows. GitHub Actions checks what it can without it:
 
@@ -54,7 +54,7 @@ erDiagram
 - `season`, `team` and `match_date` are hidden in the fact tables, so reports filter through the dimensions.
 - Number columns are never added up on their own. Reports use the measures.
 
-Don't relate fact tables to each other. They have different levels of detail, so totals would be counted more than once. The dimensions connect them.
+Don't relate fact tables to each other. They have different levels of detail, so totals would be counted more than once. The dimensions connect them: `dim_season` and `dim_team` filter all four fact tables, and `dim_date` filters only the two with match dates.
 
 ## Measures
 
@@ -80,7 +80,7 @@ IF ( HASONEVALUE ( fct_title_race[team_game_id] ), MAX ( fct_title_race[points_g
 Late Swing = SUM ( fct_late_runs[points_swing] )
 ```
 
-`fct_title_race[points]` is a running total. Never add it up across games. `Points Gap` is blank unless one club, season and game is selected, because a gap can't be added up either.
+`fct_title_race[points]` is a running total. Never add it up across games. `Points Gap` is blank unless one club, season and game is in view, because a gap can't be added up either. The report page always has exactly one club selected.
 
 `Points Won`, `Points Dropped From Half-Time Leads`, `Games On Top` and `Biggest Lead` follow a date filter. `Points Deducted`, `Final Points` and `Late Swing` cover a whole season and ignore it, so show those by season and club only.
 

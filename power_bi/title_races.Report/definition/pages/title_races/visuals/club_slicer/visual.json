@@ -51,7 +51,7 @@
       "selection": [
         {
           "properties": {
-            "singleSelect": {
+            "strictSingleSelect": {
               "expr": {
                 "Literal": {
                   "Value": "true"
