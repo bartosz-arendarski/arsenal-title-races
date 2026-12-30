@@ -14,8 +14,8 @@ Where were Arsenal's Premier League title races won and lost? This dbt and DuckD
 **How it's built**
 
 - Seven tested tables with fixed column names and types, in a star schema.
-- A [Power BI project](docs/power_bi.md) stored as text (TMDL), with its model, measures and a report page. Microsoft's own library reads the model on every change. It hasn't been opened in Power BI Desktop yet.
-- Checked against published final tables, and against simulated faults in the source data. The tests also caught all 21 mistakes put into the code on purpose.
+- A [Power BI project](docs/power_bi.md) stored as text (TMDL), with its model, measures and a report page. GitHub Actions reads the model with Microsoft's own library whenever it changes. It hasn't been opened in Power BI Desktop yet.
+- Checked against published final tables, and against simulated faults in the source data. The tests also catch all 22 mistakes put into the code on purpose.
 - Every pull request is built and tested in GitHub Actions. [Each main choice is explained](docs/decisions.md), with what was turned down.
 
 ## The findings in detail
@@ -106,9 +106,14 @@ In `fct_league_table` and `fct_title_race`, clubs level on points, goal differen
 - **56 spellings for 42 clubs.** A seed maps them, and a test fails if a new spelling appears.
 - **Points deductions.** Everton and Nottingham Forest lost points in 2023-24. Results alone give the wrong table, so a seed holds each decision with its date and a link to the Premier League's statement. In `fct_title_race` a decision counts from the club's first game on or after that date: Everton lost 10 points, got 4 back on appeal, then lost 2 more.
 
-One test compares Arsenal's calculated position and points with the official table for fifteen seasons. A second compares the champions and runners-up of all sixteen finished seasons, with their points, with published tables. Another checks that each club's running total in `fct_title_race` ends on its points in `fct_league_table`. Two more fail if exactly level clubs are given different positions, one for each table. The points deductions are checked against the final totals of both clubs, and a unit test checks that they start at the right game. The last ten games are checked against `fct_title_race`, and the three tables of results above, the comparison of champions with runners-up, and the record of leaders after 28 games, are checked against the data.
+## How the numbers are checked
 
-More tests guard against changes in the source: every score in the files must be read and possible, and every season must have all 380 fixtures. Each Monday, GitHub Actions also builds the project against the newest source file, without changing the repo.
+- **Against published tables:** the champions, runners-up and points of all sixteen finished seasons, and Arsenal's finish in fifteen.
+- **Against each other:** the title race must end on the league table's points, and match points must add up to it.
+- **Against this page:** the results above fail a test if the data stops matching them.
+- **On made-up cases:** unit tests cover what the real data doesn't have, such as clubs exactly level for the title.
+- **At the source:** every score must be read and possible, and every season must have all 380 fixtures. Each Monday, GitHub Actions also builds against the newest source file.
+- **The tests themselves:** a script puts 22 known mistakes into a copy of the models and checks that each one is caught.
 
 ## Run it
 

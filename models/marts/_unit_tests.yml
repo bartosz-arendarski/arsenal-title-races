@@ -66,3 +66,34 @@ unit_tests:
         - {team: A, position: 2, played: 1, won: 1, drawn: 0, lost: 0, goal_difference: 1, points: 3, points_dropped_from_ht_lead: 0}
         - {team: C, position: 3, played: 1, won: 1, drawn: 0, lost: 0, goal_difference: 1, points: 3, points_dropped_from_ht_lead: 0}
         - {team: D, position: 4, played: 4, won: 0, drawn: 1, lost: 3, goal_difference: -4, points: 1, points_dropped_from_ht_lead: 3}
+
+  - name: every_club_gets_one_rival
+    description: >
+      In the first season A and B share first place, so they are each other's rival, and C gets the one with more late points.
+      In the second season D is champion and E and F share second place, so D also gets the one with more late points.
+    model: fct_late_runs
+    given:
+      - input: ref('fct_league_table')
+        rows:
+          - {team_season_id: 1A, season: 2024-25, team: A, position: 1, is_season_complete: true}
+          - {team_season_id: 1B, season: 2024-25, team: B, position: 1, is_season_complete: true}
+          - {team_season_id: 1C, season: 2024-25, team: C, position: 3, is_season_complete: true}
+          - {team_season_id: 2D, season: 2025-26, team: D, position: 1, is_season_complete: true}
+          - {team_season_id: 2E, season: 2025-26, team: E, position: 2, is_season_complete: true}
+          - {team_season_id: 2F, season: 2025-26, team: F, position: 2, is_season_complete: true}
+      - input: ref('int_team_matches')
+        rows:
+          - {season: 2024-25, team: A, points: 1}
+          - {season: 2024-25, team: B, points: 3}
+          - {season: 2024-25, team: C, points: 0}
+          - {season: 2025-26, team: D, points: 3}
+          - {season: 2025-26, team: E, points: 0}
+          - {season: 2025-26, team: F, points: 1}
+    expect:
+      rows:
+        - {team: A, rival: B, points_swing: -2}
+        - {team: B, rival: A, points_swing: 2}
+        - {team: C, rival: B, points_swing: -3}
+        - {team: D, rival: F, points_swing: 2}
+        - {team: E, rival: D, points_swing: -3}
+        - {team: F, rival: D, points_swing: -2}

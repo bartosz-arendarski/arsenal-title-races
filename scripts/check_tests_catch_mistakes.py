@@ -111,6 +111,12 @@ MISTAKES = (
         "sum(goals_for + goals_against)",
     ),
     (
+        "level rivals chosen by name only",
+        "models/marts/fct_late_runs.sql",
+        "rivals.points_last_10 desc, rivals.team asc",
+        "rivals.team asc",
+    ),
+    (
         "late swing has the wrong sign",
         "models/marts/fct_late_runs.sql",
         "clubs.points_last_10 - rivals.points_last_10",
