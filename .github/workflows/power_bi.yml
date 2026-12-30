@@ -1,0 +1,28 @@
+name: power bi
+on:
+  pull_request:
+    paths: [power_bi/**, models/**, seeds/**, docs/power_bi.md, scripts/*power_bi*, .github/workflows/power_bi.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      LIBRARY_VERSION: "19.120.4"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: dbt build --profiles-dir .
+      - name: Get Microsoft's model library
+        run: |
+          curl -sSfL -o library.zip "https://api.nuget.org/v3-flatcontainer/microsoft.analysisservices/$LIBRARY_VERSION/microsoft.analysisservices.$LIBRARY_VERSION.nupkg"
+          unzip -q library.zip -d library
+          ls library/lib
+      - name: Read the model with it
+        run: pwsh scripts/read_power_bi_model.ps1 library/lib/net8.0 model.json
+      - name: Compare the project with the tables, the guide and Microsoft's schemas
+        run: python scripts/check_power_bi_project.py model.json

@@ -1,0 +1,54 @@
+/// One row per day, in whole calendar years without gaps.
+table dim_date
+	dataCategory: Time
+
+	/// The day.
+	column calendar_date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: calendar_date
+
+	/// Year.
+	column calendar_year
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: calendar_year
+
+	/// Month from 1 to 12. Use it to sort month_name.
+	column month_number
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: month_number
+
+	/// Month name in English.
+	column month_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_number
+
+	/// Day of the week from 1 (Monday) to 7. Use it to sort weekday_name.
+	column weekday_number
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: weekday_number
+
+	/// Day name in English.
+	column weekday_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: weekday_name
+		sortByColumn: weekday_number
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ExportFolder & "\dim_date.parquet"))
+				in
+				    Source

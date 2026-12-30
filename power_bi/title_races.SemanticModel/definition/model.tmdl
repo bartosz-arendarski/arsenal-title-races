@@ -1,0 +1,17 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+	annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table dim_season
+ref table dim_team
+ref table dim_date
+ref table fct_team_matches
+ref table fct_league_table
+ref table fct_title_race
+ref table fct_late_runs

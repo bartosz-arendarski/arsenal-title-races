@@ -1,0 +1,39 @@
+relationship fct_team_matches_to_dim_season
+	fromColumn: fct_team_matches.season
+	toColumn: dim_season.season
+
+relationship fct_team_matches_to_dim_team
+	fromColumn: fct_team_matches.team
+	toColumn: dim_team.team
+
+relationship fct_team_matches_to_dim_date
+	fromColumn: fct_team_matches.match_date
+	toColumn: dim_date.calendar_date
+
+relationship fct_title_race_to_dim_season
+	fromColumn: fct_title_race.season
+	toColumn: dim_season.season
+
+relationship fct_title_race_to_dim_team
+	fromColumn: fct_title_race.team
+	toColumn: dim_team.team
+
+relationship fct_title_race_to_dim_date
+	fromColumn: fct_title_race.match_date
+	toColumn: dim_date.calendar_date
+
+relationship fct_league_table_to_dim_season
+	fromColumn: fct_league_table.season
+	toColumn: dim_season.season
+
+relationship fct_league_table_to_dim_team
+	fromColumn: fct_league_table.team
+	toColumn: dim_team.team
+
+relationship fct_late_runs_to_dim_season
+	fromColumn: fct_late_runs.season
+	toColumn: dim_season.season
+
+relationship fct_late_runs_to_dim_team
+	fromColumn: fct_late_runs.team
+	toColumn: dim_team.team

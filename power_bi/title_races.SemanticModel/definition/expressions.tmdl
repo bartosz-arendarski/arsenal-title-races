@@ -1,0 +1,2 @@
+/// Folder that holds the Parquet files. Change it to the exports folder on your computer.
+expression ExportFolder = "C:\arsenal-title-races\exports" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]

@@ -1,0 +1,99 @@
+/// One row per club, season and game played: the table if every club had played the same number of games. Points deductions count from the club's first game on or after the decision.
+table fct_title_race
+
+	/// Games after which the club was alone in first place.
+	measure 'Games On Top' = CALCULATE ( COUNTROWS ( fct_title_race ), fct_title_race[is_outright_leader] = TRUE () )
+		formatString: 0
+
+	/// Largest points lead while alone in first place.
+	measure 'Biggest Lead' = CALCULATE ( MAX ( fct_title_race[points_gap] ), fct_title_race[is_outright_leader] = TRUE () )
+		formatString: 0
+
+	/// Points ahead of second place, or behind first. Blank unless one club, season and game is selected.
+	measure 'Points Gap' = IF ( HASONEVALUE ( fct_title_race[team_game_id] ), MAX ( fct_title_race[points_gap] ) )
+		formatString: 0
+
+	/// Season, club and game number.
+	column team_game_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: team_game_id
+
+	/// Season, such as 2025-26.
+	column season
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: season
+
+	/// Club name.
+	column team
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: team
+
+	/// The club's game of the season, from 1 to 38.
+	column game_number
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: game_number
+
+	/// Date of the match.
+	column match_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: match_date
+
+	/// Points so far, deductions included.
+	column points
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: points
+
+	/// Goal difference so far.
+	column goal_difference
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: goal_difference
+
+	/// Goals scored so far.
+	column goals_for
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: goals_for
+
+	/// Rank by points, then goal difference, then goals scored. Clubs level on all three share a position, so a season and game can have joint leaders.
+	column position
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: position
+
+	/// For the leader, points ahead of the next club. For everyone else, points behind first place as a negative number. Zero means level on points with the club it is compared to. Use position to see who is ahead.
+	column points_gap
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: points_gap
+
+	/// True when the club is alone in first place. Count these rows for games on top.
+	column is_outright_leader
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_outright_leader
+
+	partition fct_title_race = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ExportFolder & "\fct_title_race.parquet"))
+				in
+				    Source

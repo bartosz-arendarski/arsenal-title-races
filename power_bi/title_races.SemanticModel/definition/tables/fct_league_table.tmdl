@@ -1,0 +1,143 @@
+/// One row per club per season. An unfinished season shows the table so far.
+table fct_league_table
+
+	/// Points taken away by the league. Ignores dates.
+	measure 'Points Deducted' = SUM ( fct_league_table[points_adjustment] )
+		formatString: 0
+
+	/// Points in the league table, after deductions. Ignores dates.
+	measure 'Final Points' = SUM ( fct_league_table[points] )
+		formatString: 0
+
+	/// Season and club.
+	column team_season_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: team_season_id
+
+	/// Season, such as 2025-26.
+	column season
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: season
+
+	/// Club name.
+	column team
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: team
+
+	/// Rank by points, then goal difference, then goals scored. Clubs level on all three share a position.
+	column position
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: position
+
+	/// Matches played.
+	column played
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: played
+
+	/// Matches won.
+	column won
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: won
+
+	/// Matches drawn.
+	column drawn
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: drawn
+
+	/// Matches lost.
+	column lost
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: lost
+
+	/// Goals scored.
+	column goals_for
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: goals_for
+
+	/// Goals conceded.
+	column goals_against
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: goals_against
+
+	/// Goals scored minus goals conceded.
+	column goal_difference
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: goal_difference
+
+	/// Points from results, before any deduction.
+	column points_won
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: points_won
+
+	/// Points deducted by the league, net of any given back on appeal. The sum of the club's rows in the points_adjustments seed.
+	column points_adjustment
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: points_adjustment
+
+	/// Final points, deductions included.
+	column points
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: points
+
+	/// Gap to first place. Zero for the champions.
+	column points_behind_leader
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: points_behind_leader
+
+	/// Matches the club was winning at half-time.
+	column matches_leading_ht
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: matches_leading_ht
+
+	/// Points lost in matches the club was winning at half-time (2 for a draw, 3 for a defeat).
+	column points_dropped_from_ht_lead
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: points_dropped_from_ht_lead
+
+	/// True when every club has played 38 matches.
+	column is_season_complete
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_season_complete
+
+	partition fct_league_table = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ExportFolder & "\fct_league_table.parquet"))
+				in
+				    Source
