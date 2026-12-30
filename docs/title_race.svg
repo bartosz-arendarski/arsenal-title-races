@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+<title id="title">Arsenal's points gap after each game, 2022-23 and 2025-26</title>
+<desc id="desc">2022-23: biggest lead 8, final gap -5. 2025-26: biggest lead 7, final gap +7.</desc>
+<rect width="860" height="440" fill="#ffffff"/>
+<text x="56.0" y="32.0" font-size="19" fill="#191919" text-anchor="start" font-weight="600">Two late slips, two different endings</text>
+<text x="56.0" y="54.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Arsenal's points ahead of the next club when top, or behind first place when not</text>
+<line x1="56" x2="730" y1="384.0" y2="384.0" stroke="#e7e7e7"/>
+<text x="46.0" y="388.0" font-size="13" fill="#666666" text-anchor="end" font-weight="400">-10</text>
+<line x1="56" x2="730" y1="310.0" y2="310.0" stroke="#e7e7e7"/>
+<text x="46.0" y="314.0" font-size="13" fill="#666666" text-anchor="end" font-weight="400">-5</text>
+<line x1="56" x2="730" y1="236.0" y2="236.0" stroke="#c2c2c2"/>
+<text x="46.0" y="240.0" font-size="13" fill="#666666" text-anchor="end" font-weight="400">0</text>
+<line x1="56" x2="730" y1="162.0" y2="162.0" stroke="#e7e7e7"/>
+<text x="46.0" y="166.0" font-size="13" fill="#666666" text-anchor="end" font-weight="400">+5</text>
+<line x1="56" x2="730" y1="88.0" y2="88.0" stroke="#e7e7e7"/>
+<text x="46.0" y="92.0" font-size="13" fill="#666666" text-anchor="end" font-weight="400">+10</text>
+<text x="56.0" y="406.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">1</text>
+<text x="219.9" y="406.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">10</text>
+<text x="402.1" y="406.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">20</text>
+<text x="584.3" y="406.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">30</text>
+<text x="730.0" y="406.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">38</text>
+<text x="393.0" y="428.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">Games played</text>
+<polyline points="56.0,236.0 74.2,236.0 92.4,206.4 110.6,206.4 128.9,206.4 147.1,221.2 165.3,221.2 183.5,221.2 201.7,221.2 219.9,176.8 238.2,206.4 256.4,206.4 274.6,206.4 292.8,162.0 311.0,162.0 329.2,132.4 347.5,162.0 365.7,117.6 383.9,117.6 402.1,162.0 420.3,147.2 438.5,191.6 456.8,191.6 475.0,162.0 493.2,162.0 511.4,162.0 529.6,162.0 547.8,162.0 566.1,162.0 584.3,191.6 602.5,221.2 620.7,250.8 638.9,295.2 657.1,295.2 675.4,295.2 693.6,339.6 711.8,354.4 730.0,310.0" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="730.0" cy="310.0" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="744.0" y="308.0" font-size="14" fill="#191919" text-anchor="start" font-weight="600">2022-23</text>
+<text x="744.0" y="325.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">-5, 2nd</text>
+<polyline points="56.0,236.0 74.2,236.0 92.4,280.4 110.6,280.4 128.9,310.0 147.1,265.6 165.3,221.2 183.5,191.6 201.7,176.8 219.9,147.2 238.2,176.8 256.4,147.2 274.6,162.0 292.8,162.0 311.0,206.4 329.2,206.4 347.5,206.4 365.7,206.4 383.9,176.8 402.1,147.2 420.3,147.2 438.5,132.4 456.8,176.8 475.0,147.2 493.2,147.2 511.4,176.8 529.6,206.4 547.8,206.4 566.1,176.8 584.3,147.2 602.5,147.2 620.7,191.6 638.9,236.0 657.1,206.4 675.4,206.4 693.6,206.4 711.8,176.8 730.0,132.4" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="730.0" cy="132.4" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="744.0" y="130.4" font-size="14" fill="#191919" text-anchor="start" font-weight="600">2025-26</text>
+<text x="744.0" y="147.4" font-size="13" fill="#666666" text-anchor="start" font-weight="400">+7, champions</text>
+</svg>

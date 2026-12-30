@@ -11,3 +11,37 @@ models:
         description: Points lost in matches the club was winning at half-time (2 for a draw, 3 for a defeat).
       - name: points_behind_leader
         description: Gap to first place. Zero for the champions.
+
+  - name: fct_title_race
+    description: >
+      One row per club, season and game played: the table if every club had played the same number of games.
+      Points deductions are left out, because the seed has no date for them.
+    columns:
+      - name: team_game_id
+        data_tests: [unique, not_null]
+      - name: match_date
+        data_tests: [not_null]
+      - name: position
+        description: Rank by points, then goal difference, then goals scored. Clubs level on all three share a position, so a season and game can have joint leaders.
+      - name: points_gap
+        description: >
+          For the leader, points ahead of the next club. For everyone else, points behind first place as a negative number.
+          Zero means level on points with the club it is compared to. Use position to see who is ahead.
+
+unit_tests:
+  - name: level_clubs_share_a_league_position
+    description: A and B are level on points, goal difference and goals scored, so both are 1st and C is 3rd.
+    model: fct_league_table
+    given:
+      - input: ref('int_team_matches')
+        rows:
+          - {season: 2025-26, team: A, points: 3, goals_for: 2, goals_against: 0, half_time_state: level}
+          - {season: 2025-26, team: B, points: 3, goals_for: 2, goals_against: 0, half_time_state: level}
+          - {season: 2025-26, team: C, points: 0, goals_for: 0, goals_against: 2, half_time_state: level}
+      - input: ref('points_adjustments')
+        rows: []
+    expect:
+      rows:
+        - {team: A, position: 1}
+        - {team: B, position: 1}
+        - {team: C, position: 3}

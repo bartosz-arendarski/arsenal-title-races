@@ -34,7 +34,8 @@ select
     season || '|' || team as team_season_id,
     season,
     team,
-    row_number() over (
+    -- rank(), not row_number(): clubs level on all three measures share a position.
+    rank() over (
         partition by season order by points desc, goal_difference desc, goals_for desc
     ) as position,
     played,
