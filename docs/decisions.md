@@ -156,3 +156,10 @@ What was decided, why, and what was turned down. Newest at the bottom.
 - **Finding 2:** only the home side's half-time score was checked for gaps. A half-time score with one side missing passed every test. Both sides are now checked.
 - **Added:** a test for scores that can't happen, such as more goals at half-time than at full time.
 - **Turned down:** relying on the project's own tests alone. They only cover mistakes someone thought of.
+
+## 23. Open the README with the findings
+
+- **Decision:** the README starts with the chart, three findings and how the project is built. Details follow.
+- **Why:** most readers decide quickly whether to go on, and the answers used to come after the method.
+- **Added:** Manchester City's 2025-26 season, because it is the clearest contrast with Arsenal's 2024-25. A test checks the typed half-time table.
+- **Turned down:** claiming that dropped points cost a club the title. The project can count them, but can't know how later matches would have gone.
