@@ -19,6 +19,8 @@ In 2024-25 Arsenal dropped more points from winning positions at half-time than 
 
 Here every club is compared after the same number of games. "Top" means alone in first place, even if only on goal difference or goals scored. Sharing first place doesn't count.
 
+![Line chart of Arsenal's points gap after each game. In 2022-23 the lead peaks at 8 points and ends 5 behind. In 2025-26 it falls to 0 after game 33 and ends 7 ahead.](docs/title_race.svg)
+
 | Season | Games Arsenal were top (of 38) | Biggest lead | Last game on top | Finished |
 |---|---|---|---|---|
 | 2013-14 | 18 | 5 points | 24 | 4th |
@@ -54,7 +56,7 @@ In both tables, clubs level on points, goal difference and goals scored share a 
 - **56 spellings for 42 clubs.** A seed maps them, and a test fails if a new spelling appears.
 - **Points deductions.** Everton and Nottingham Forest lost points in 2023-24. Results alone give the wrong table, so a seed holds the deductions. They count in `fct_league_table` but not in `fct_title_race`, because the seed has no dates for them.
 
-One test compares Arsenal's calculated position and points with the official table for fifteen seasons. Another checks that each club's running total in `fct_title_race` ends on the points it won in `fct_league_table`. Two more fail if exactly level clubs are given different positions, one for each table.
+One test compares Arsenal's calculated position and points with the official table for fifteen seasons. Another checks that each club's running total in `fct_title_race` ends on the points it won in `fct_league_table`. Two more fail if exactly level clubs are given different positions, one for each table. The points deductions are checked against the final totals of both clubs.
 
 The reasons behind the main choices, and the alternatives turned down, are in [docs/decisions.md](docs/decisions.md).
 
@@ -64,9 +66,10 @@ The reasons behind the main choices, and the alternatives turned down, are in [d
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 dbt build --profiles-dir .
+python scripts/draw_title_race_chart.py  # redraws the chart
 ```
 
-Every pull request runs the same build and tests in GitHub Actions.
+Every pull request runs the same build and tests in GitHub Actions, and checks that the chart still matches the data.
 
 ## Data
 

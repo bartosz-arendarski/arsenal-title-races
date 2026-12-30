@@ -16,3 +16,7 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: dbt build --profiles-dir .
+      - name: Check that the chart matches the data
+        run: |
+          python scripts/draw_title_race_chart.py
+          git diff --exit-code docs/title_race.svg
