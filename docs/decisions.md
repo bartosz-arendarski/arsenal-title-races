@@ -166,7 +166,7 @@ What was decided, why, and what was turned down. Newest at the bottom.
 
 ## 24. Test the tests with deliberate mistakes
 
-- **Decision:** `scripts/check_tests_catch_mistakes.py` puts 21 known mistakes into a copy of the models, one at a time, and checks that a test catches each one.
+- **Decision:** `scripts/check_tests_catch_mistakes.py` puts known mistakes (21 at first, 22 now) into a copy of the models, one at a time, and checks that a test catches each one.
 - **Why:** a passing build shows that the tests pass, not that they would notice a mistake. The first run caught only 13 of 21. It missed swapped home and away sides, defeats counted as wins and a broken goal difference tie-break.
 - **Added:** two unit tests and three data tests. All 21 mistakes are now caught.
 - **Turned down:** running it on every pull request. It takes about a minute and matters only when a model changes, so it is run by hand.
@@ -199,3 +199,15 @@ What was decided, why, and what was turned down. Newest at the bottom.
 - **Why 28 games:** it is where the last ten games start, and the project already used that split.
 - **Turned down:** counting only leads of five or more. That is Arsenal's own lead, so the limit would have been picked to fit the story. Two gives the same answer with more clubs.
 - **Turned down:** a model of the chance of winning. Sixteen seasons are too few to support one.
+
+## 29. One rival for every club, even when clubs are level
+
+- **Decision:** in `fct_late_runs` the rival is the best-placed other club. If exactly level clubs share that place, it is the one with more points in its last ten games.
+- **Why:** the old rule looked for position 2 or 1. Level clubs share a position, so a champion could have had no rival, or two. A review by a second AI tool found it. No finished season has this problem, and no row changed.
+- **Turned down:** leaving it, because it has never happened. The league table allows level clubs, so every table that reads it must too.
+
+## 30. Pin the packages that the project uses directly
+
+- **Decision:** `requirements.txt` also fixes the versions of `dbt-core`, `duckdb` and the schema checker.
+- **Why:** they came in through other packages, so a new release could have changed the build without any change here.
+- **Turned down:** pinning every package. The other sixty or so are not used directly, and the list would need constant updates.

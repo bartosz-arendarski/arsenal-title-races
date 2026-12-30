@@ -1,4 +1,4 @@
-/// One row per club and finished season: points won in the last ten games, next to the title rival's. The rival is the champion, or the runner-up when the club won the title. Points deductions are not included.
+/// One row per club and finished season: points won in the last ten games, next to the title rival's. The rival is the best-placed other club: the champion, or the runner-up when the club won the title. Points deductions are not included.
 table fct_late_runs
 
 	/// Points in the last ten games minus the title rival's. Ignores dates.

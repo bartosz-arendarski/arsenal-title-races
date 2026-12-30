@@ -37,7 +37,8 @@ final_table as (
 
 )
 
--- The rival is the champion, or the runner-up when the club won the title itself.
+-- The rival is the best-placed other club: the champion, or the runner-up when the club won the title itself.
+-- If exactly level clubs share that place, it is the one with more points in its last ten games.
 select
     clubs.team_season_id,
     clubs.season,
@@ -48,7 +49,10 @@ select
     rivals.points_last_10 as rival_points_last_10,
     clubs.points_last_10 - rivals.points_last_10 as points_swing
 from final_table as clubs
-left join final_table as rivals
-    on
-        clubs.season = rivals.season
-        and rivals.position = case when clubs.position = 1 then 2 else 1 end
+inner join final_table as rivals
+    on clubs.season = rivals.season and clubs.team != rivals.team
+qualify
+    row_number() over (
+        partition by clubs.team_season_id
+        order by rivals.position asc, rivals.points_last_10 desc, rivals.team asc
+    ) = 1

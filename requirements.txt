@@ -1,2 +1,6 @@
+dbt-core==1.12.8
 dbt-duckdb==1.12.0
+duckdb==2.0.1
+jsonschema==4.26.0
+referencing==0.37.0
 sqlfluff==4.6.1
