@@ -6,7 +6,7 @@ Where were Arsenal's Premier League title races won and lost? This dbt and DuckD
 
 **What it found**
 
-- **2022-23 was lost in the last ten games.** Arsenal led by five points after 28 games. Manchester City then took 25 points to Arsenal's 15.
+- **2022-23 was lost in the last ten games.** Arsenal led by five points after 28 games. Manchester City then took 25 points to Arsenal's 15. In sixteen seasons, twelve clubs have led by two points or more at that stage. Arsenal are the only one that didn't win the title.
 - **2024-25 leaked away after half-time.** Arsenal dropped 17 points from half-time leads, the most of any club that season, and finished 10 behind Liverpool.
 - **2025-26 was the mirror image.** Arsenal dropped only 2 and won the title. City dropped 18 and finished 7 behind.
 - **The last two seasons are exceptions.** Over sixteen seasons, champions and runners-up dropped almost the same from half-time leads: 4.6 and 4.9 points a season.
@@ -51,6 +51,14 @@ Here every club is compared after the same number of games. "Top" means alone in
 In the other completed seasons Arsenal were never top. The closest was 2020-21, when they shared first place with Leicester City after one game.
 
 **Arsenal lost top spot to Manchester City late in both 2022-23 and 2025-26. The difference was the last ten games.** In 2022-23 they were top for 29 of the 38 games, more than any other club here that didn't win the title. They were five points ahead after 28 games and finished five behind. In 2025-26 City went top after game 33, level on points and goal difference but with more goals scored. Arsenal then won all five remaining games.
+
+### How safe is a lead after 28 games?
+
+The club on top after 28 games won the title in 12 of the 16 seasons. Leads of two points or more were safer still: 11 of those 12 clubs won it. The exception is Arsenal in 2022-23, who were five points ahead. The other three clubs that were caught led by one point or less.
+
+Arsenal's 15 points from the last ten games of 2022-23 are also the fewest by any club that finished first or second.
+
+Sixteen seasons is a small sample. This says how rare that finish was, not what the odds are for the next leader.
 
 ### The last ten games
 
@@ -98,7 +106,7 @@ In `fct_league_table` and `fct_title_race`, clubs level on points, goal differen
 - **56 spellings for 42 clubs.** A seed maps them, and a test fails if a new spelling appears.
 - **Points deductions.** Everton and Nottingham Forest lost points in 2023-24. Results alone give the wrong table, so a seed holds each decision with its date and a link to the Premier League's statement. In `fct_title_race` a decision counts from the club's first game on or after that date: Everton lost 10 points, got 4 back on appeal, then lost 2 more.
 
-One test compares Arsenal's calculated position and points with the official table for fifteen seasons. A second compares the champions and runners-up of all sixteen finished seasons, with their points, with published tables. Another checks that each club's running total in `fct_title_race` ends on its points in `fct_league_table`. Two more fail if exactly level clubs are given different positions, one for each table. The points deductions are checked against the final totals of both clubs, and a unit test checks that they start at the right game. The last ten games are checked against `fct_title_race`, and the three tables of results above, and the comparison of champions with runners-up, are checked against the data.
+One test compares Arsenal's calculated position and points with the official table for fifteen seasons. A second compares the champions and runners-up of all sixteen finished seasons, with their points, with published tables. Another checks that each club's running total in `fct_title_race` ends on its points in `fct_league_table`. Two more fail if exactly level clubs are given different positions, one for each table. The points deductions are checked against the final totals of both clubs, and a unit test checks that they start at the right game. The last ten games are checked against `fct_title_race`, and the three tables of results above, the comparison of champions with runners-up, and the record of leaders after 28 games, are checked against the data.
 
 More tests guard against changes in the source: every score in the files must be read and possible, and every season must have all 380 fixtures. Each Monday, GitHub Actions also builds the project against the newest source file, without changing the repo.
 

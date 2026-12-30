@@ -191,3 +191,11 @@ What was decided, why, and what was turned down. Newest at the bottom.
 
 - **Decision:** no number column adds itself up in a report. Every total is a named measure.
 - **Why:** `fct_title_race` holds running totals, so dragging in `points` would add the same points many times. The model turns that off instead of relying on people to remember.
+
+## 28. Compare Arsenal's 2022-23 finish with every other leader
+
+- **Decision:** the README says how often the club on top after 28 games won the title, and how often a lead of two points or more was enough.
+- **Why:** "lost a five-point lead" means little without knowing how often that happens. Of twelve clubs with a lead of two or more, only Arsenal were caught.
+- **Why 28 games:** it is where the last ten games start, and the project already used that split.
+- **Turned down:** counting only leads of five or more. That is Arsenal's own lead, so the limit would have been picked to fit the story. Two gives the same answer with more clubs.
+- **Turned down:** a model of the chance of winning. Sixteen seasons are too few to support one.
