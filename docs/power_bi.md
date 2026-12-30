@@ -47,7 +47,7 @@ Points Won = SUM ( fct_team_matches[points] )
 
 Points Deducted = SUM ( fct_league_table[points_adjustment] )
 
-Final Points = [Points Won] + [Points Deducted]
+Final Points = SUM ( fct_league_table[points] )
 
 Points Dropped From Half-Time Leads =
 SUM ( fct_team_matches[points_dropped_from_ht_lead] )
@@ -63,7 +63,7 @@ Late Swing = SUM ( fct_late_runs[points_swing] )
 
 `fct_title_race[points]` is a running total. Never add it up across games.
 
-`Points Deducted` and `Late Swing` have no match date, so a date filter does not change them. Use them by season and club.
+`Points Won`, `Points Dropped From Half-Time Leads`, `Games On Top` and `Biggest Lead` follow a date filter. `Points Deducted`, `Final Points` and `Late Swing` cover a whole season and ignore it, so show those by season and club only.
 
 ## Reference values
 
