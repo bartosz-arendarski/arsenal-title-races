@@ -163,3 +163,11 @@ What was decided, why, and what was turned down. Newest at the bottom.
 - **Why:** most readers decide quickly whether to go on, and the answers used to come after the method.
 - **Added:** Manchester City's 2025-26 season, because it is the clearest contrast with Arsenal's 2024-25. A test checks the typed half-time table.
 - **Turned down:** claiming that dropped points cost a club the title. The project can count them, but can't know how later matches would have gone.
+
+## 24. Test the tests with deliberate mistakes
+
+- **Decision:** `scripts/check_tests_catch_mistakes.py` puts 21 known mistakes into a copy of the models, one at a time, and checks that a test catches each one.
+- **Why:** a passing build shows that the tests pass, not that they would notice a mistake. The first run caught only 13 of 21. It missed swapped home and away sides, defeats counted as wins and a broken goal difference tie-break.
+- **Added:** two unit tests and three data tests. All 21 mistakes are now caught.
+- **Turned down:** running it on every pull request. It takes about a minute and matters only when a model changes, so it is run by hand.
+- **Limit:** it covers the mistakes listed, not every possible one.

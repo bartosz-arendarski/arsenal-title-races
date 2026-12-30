@@ -1,6 +1,6 @@
 # Where Arsenal's title challenges leaked points
 
-Where were Arsenal's Premier League title races won and lost? This dbt and DuckDB project rebuilds sixteen seasons (2010-11 to 2025-26, plus the current one) from raw match results to find out.
+Where were Arsenal's Premier League title races won and lost? This dbt and DuckDB project rebuilds the sixteen finished seasons from 2010-11 to 2025-26, plus the current 2026-27 season, from raw match results to find out.
 
 ![Line chart of Arsenal's points gap after each game. In 2022-23 the lead peaks at 8 points and ends 5 behind. In 2025-26 it falls to 0 after game 33 and ends 7 ahead.](docs/title_race.svg)
 
@@ -13,7 +13,7 @@ Where were Arsenal's Premier League title races won and lost? This dbt and DuckD
 **How it's built**
 
 - Seven tested tables with fixed column names and types, in a star schema that exports to [Power BI](docs/power_bi.md).
-- Checked against published final tables, and against simulated faults in the source data.
+- Checked against published final tables, and against simulated faults in the source data. The tests also caught all 21 mistakes put into the code on purpose.
 - Every pull request is built and tested in GitHub Actions. [Each main choice is explained](docs/decisions.md), with what was turned down.
 
 ## The findings in detail
@@ -94,7 +94,7 @@ In `fct_league_table` and `fct_title_race`, clubs level on points, goal differen
 - **56 spellings for 42 clubs.** A seed maps them, and a test fails if a new spelling appears.
 - **Points deductions.** Everton and Nottingham Forest lost points in 2023-24. Results alone give the wrong table, so a seed holds each decision with its date and a link to the Premier League's statement. In `fct_title_race` a decision counts from the club's first game on or after that date: Everton lost 10 points, got 4 back on appeal, then lost 2 more.
 
-One test compares Arsenal's calculated position and points with the official table for fifteen seasons. A second compares the champions and runners-up of all sixteen finished seasons, with their points, with published tables. Another checks that each club's running total in `fct_title_race` ends on its points in `fct_league_table`. Two more fail if exactly level clubs are given different positions, one for each table. The points deductions are checked against the final totals of both clubs, and a unit test checks that they start at the right game. The last ten games are checked against `fct_title_race`, and the half-time and title race tables above are checked against the data.
+One test compares Arsenal's calculated position and points with the official table for fifteen seasons. A second compares the champions and runners-up of all sixteen finished seasons, with their points, with published tables. Another checks that each club's running total in `fct_title_race` ends on its points in `fct_league_table`. Two more fail if exactly level clubs are given different positions, one for each table. The points deductions are checked against the final totals of both clubs, and a unit test checks that they start at the right game. The last ten games are checked against `fct_title_race`, and the three tables of results above are checked against the data.
 
 More tests guard against changes in the source: every score in the files must be read and possible, and every season must have all 380 fixtures. Each Monday, GitHub Actions also builds the project against the newest source file, without changing the repo.
 
@@ -107,6 +107,7 @@ dbt build --profiles-dir .
 python scripts/draw_title_race_chart.py  # redraws the chart
 python scripts/export_for_power_bi.py    # writes Parquet files to exports/
 sqlfluff lint models tests               # checks SQL style
+python scripts/check_tests_catch_mistakes.py  # breaks a copy of the models on purpose, about a minute
 ```
 
 Every pull request runs the same build and tests in GitHub Actions, and checks the SQL style and that the chart still matches the data.

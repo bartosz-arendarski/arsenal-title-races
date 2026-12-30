@@ -17,3 +17,4 @@ Open items, in order. Each has a clear finish line.
 - Star schema and Parquet export for Power BI.
 - Source faults caught by tests, and a weekly check of the newest source file.
 - Half-time leads compared across clubs, and the README opened with the findings.
+- Tests checked with 21 deliberate mistakes in the models.

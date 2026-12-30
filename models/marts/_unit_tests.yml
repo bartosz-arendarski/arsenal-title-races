@@ -42,3 +42,27 @@ unit_tests:
         - {team: B, game_number: 1, points: 0, position: 2, points_gap: -3}
         - {team: B, game_number: 2, points: 0, position: 1, points_gap: 4}
         - {team: B, game_number: 3, points: 0, position: 2, points_gap: -3}
+
+  - name: league_table_orders_and_counts_correctly
+    description: >
+      A, B and C are level on 3 points. B is first on goal difference, then A is ahead of C on goals scored.
+      D has a draw and three defeats, so each result type is counted.
+    model: fct_league_table
+    given:
+      - input: ref('int_team_matches')
+        rows:
+          - {season: 2025-26, team: A, points: 3, goals_for: 3, goals_against: 2, half_time_state: level}
+          - {season: 2025-26, team: B, points: 3, goals_for: 2, goals_against: 0, half_time_state: level}
+          - {season: 2025-26, team: C, points: 3, goals_for: 1, goals_against: 0, half_time_state: level}
+          - {season: 2025-26, team: D, points: 0, goals_for: 2, goals_against: 3, half_time_state: leading}
+          - {season: 2025-26, team: D, points: 0, goals_for: 0, goals_against: 2, half_time_state: trailing}
+          - {season: 2025-26, team: D, points: 0, goals_for: 0, goals_against: 1, half_time_state: trailing}
+          - {season: 2025-26, team: D, points: 1, goals_for: 0, goals_against: 0, half_time_state: level}
+      - input: ref('points_adjustments')
+        rows: []
+    expect:
+      rows:
+        - {team: B, position: 1, played: 1, won: 1, drawn: 0, lost: 0, goal_difference: 2, points: 3, points_dropped_from_ht_lead: 0}
+        - {team: A, position: 2, played: 1, won: 1, drawn: 0, lost: 0, goal_difference: 1, points: 3, points_dropped_from_ht_lead: 0}
+        - {team: C, position: 3, played: 1, won: 1, drawn: 0, lost: 0, goal_difference: 1, points: 3, points_dropped_from_ht_lead: 0}
+        - {team: D, position: 4, played: 4, won: 0, drawn: 1, lost: 3, goal_difference: -4, points: 1, points_dropped_from_ht_lead: 3}
